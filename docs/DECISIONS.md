@@ -1,10 +1,10 @@
 # DUVEXA: concept and architecture (Phase 1)
 
-Status: **waiting for three choices**: scroll-story variation, sand/matcha arrangement, and positioning statement. The answers will be recorded at the top of this file and are binding from Phase 2 on.
+Status: **variation chosen (B · The Window, 2026-12-22); waiting for** the sand/matcha arrangement and the positioning statement. The answers will be recorded at the top of this file and are binding from Phase 2 on.
 
 | Decision | Options | Chosen |
 |---|---|---|
-| Scroll-story variation | A · The Desk / B · The Window / C · The Stack | _pending_ |
+| Scroll-story variation | A · The Desk / B · The Window / C · The Stack | **B · The Window** (Instrument Serif) |
 | Sand/matcha 50/50 arrangement | 1 · Alternating full-width / 2 · Split-screen | _pending_ |
 | Positioning statement + hero headline | P1 / P2 / P3 | _pending_ |
 

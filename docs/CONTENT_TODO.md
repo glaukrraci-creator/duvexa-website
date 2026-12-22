@@ -3,7 +3,7 @@
 Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item as answered by writing the answer next to it.
 
 ## Decisions for Phase 1 (blocking Phase 2)
-- [ ] Scroll-story variation: A · The Desk / B · The Window / C · The Stack (see docs/DECISIONS.md §1)
+- [x] Scroll-story variation: **B · The Window** (chosen 2026-12-22)
 - [ ] Sand/matcha arrangement: 1 · Alternating full-width / 2 · Split-screen (§2)
 - [ ] Positioning statement + hero headline: P1 / P2 / P3 (§3)
 
