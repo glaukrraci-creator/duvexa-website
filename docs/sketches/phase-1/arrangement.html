@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>50/50 arrangement · sand and matcha</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { overflow: hidden; padding: 40px 56px; font-family: var(--body); background: #EDE6D6; }
+  h1 { font: 600 22px/1.2 var(--body); margin-bottom: 4px; }
+  .lede { color: var(--olive-muted); font-size: 14px; margin-bottom: 24px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .opt h2 { font: 600 16px/1.2 var(--body); margin-bottom: 4px; }
+  .opt p { font-size: 13px; color: var(--olive-muted); margin-bottom: 14px; }
+  .row { display: flex; gap: 24px; align-items: flex-start; }
+  .page { width: 440px; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-soft); }
+  .mob { width: 120px; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-soft); }
+  .sec { position: relative; display: flex; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--espresso); }
+  .sec > div { flex: 1; padding: 10px 12px; }
+  .sand { background: var(--sand); } .matcha { background: var(--matcha); }
+  .sec .bar { display: block; height: 4px; border-radius: 2px; background: rgba(28,31,23,.18); margin-top: 6px; width: 70%; }
+  .sec .bar + .bar { width: 50%; }
+  .tag { position: absolute; right: 8px; top: 8px; font-weight: 500; font-size: 9px; color: var(--olive-muted); }
+  .rec { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 600; color: var(--on-forest); background: var(--forest); padding: 3px 8px; border-radius: 999px; vertical-align: 2px; }
+</style>
+</head>
+<body>
+  <h1>How sand and matcha share the page (50/50)</h1>
+  <p class="lede">Same section order in both options. Forest stays an accent only (buttons, links, indicators).</p>
+  <div class="cols">
+    <div class="opt">
+      <h2>Option 1 · Alternating full-width sections <span class="rec">Recommended</span></h2>
+      <p>Each section is one colour; colours alternate. The story's wipes do the same, so the whole site reads as one rhythm.</p>
+      <div class="row"><div class="page" id="p1"></div><div class="mob" id="m1"></div></div>
+    </div>
+    <div class="opt">
+      <h2>Option 2 · Split-screen halves</h2>
+      <p>Every section is split: heading on one colour, content on the other, sides swap. Stacks to alternating bands on mobile.</p>
+      <div class="row"><div class="page" id="p2"></div><div class="mob" id="m2"></div></div>
+    </div>
+  </div>
+  <script>
+    const S = [["Hero · scroll story", 150], ["Services & packages", 92], ["Selected work", 104], ["Process", 70], ["About", 62], ["FAQ", 58], ["Contact", 70], ["Footer", 34]];
+    const bars = '<span class="bar"></span><span class="bar"></span>';
+    document.getElementById("p1").innerHTML = S.map(([n, h], i) => `<div class="sec ${i % 2 ? "matcha" : "sand"}" style="height:${h}px"><div>${n}${bars}</div></div>`).join("");
+    document.getElementById("p2").innerHTML = S.map(([n, h], i) => i === 0 || i === S.length - 1
+      ? `<div class="sec" style="height:${h}px"><div class="sand">${n}${bars}</div><div class="matcha"></div></div>`
+      : `<div class="sec" style="height:${h}px;${i % 2 ? "flex-direction:row-reverse" : ""}"><div class="sand">${n}</div><div class="matcha">${bars}</div></div>`).join("");
+    const mob = (split) => S.map(([n, h], i) => split
+      ? `<div class="sec sand" style="height:${h * .4}px"><div style="font-size:8px">${n}</div></div><div class="sec matcha" style="height:${h * .45}px"><div>${bars}</div></div>`
+      : `<div class="sec ${i % 2 ? "matcha" : "sand"}" style="height:${h * .85}px"><div style="font-size:8px">${n}${bars}</div></div>`).join("");
+    document.getElementById("m1").innerHTML = mob(false);
+    document.getElementById("m2").innerHTML = mob(true);
+  </script>
+</body>
+</html>

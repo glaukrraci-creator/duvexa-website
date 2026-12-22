@@ -1,0 +1,17 @@
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+# dependencies and builds
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+# env and secrets
+.env
+.env*.local
+# local tool state
+.claude/settings.local.json
+.DS_Store
+# third-party skill whose licence forbids redistribution; reinstall via skills-lock.json
+.claude/skills/transitions-dev/

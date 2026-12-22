@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variation C · The Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --display: "Bricolage Grotesque", system-ui, sans-serif; }
+  .wordmark { font-weight: 700; letter-spacing: .02em; font-size: 24px; }
+  .mark { position: relative; width: 22px; height: 22px; }
+  .mark i { position: absolute; width: 14px; height: 14px; border-radius: 3px; }
+  .mark i:nth-child(1) { left: 0; top: 8px; background: var(--matcha); box-shadow: inset 0 0 0 1.5px var(--espresso); }
+  .mark i:nth-child(2) { left: 4px; top: 4px; background: var(--sand); box-shadow: inset 0 0 0 1.5px var(--espresso); }
+  .mark i:nth-child(3) { left: 8px; top: 0; background: var(--forest); }
+
+  .bg { position: absolute; inset: 0; background: var(--sand); }
+  .s3 .bg, .s6 .bg { background: var(--matcha); }
+  /* band wipe: horizontal strips slide in from the left with a stagger, like layers being laid down */
+  .bands { position: absolute; inset: 0; display: none; flex-direction: column; }
+  .s3 .bands { display: flex; }
+  .bands i { flex: 1; background: var(--sand); }
+
+  .copy { position: absolute; z-index: 10; left: 56px; top: 210px; width: 540px; }
+  .copy .steps { margin-bottom: 26px; }
+  .copy .h { font: 600 62px/1.0 var(--display); letter-spacing: -.035em; margin-bottom: 24px; font-variation-settings: "opsz" 96; }
+  .s3 .copy .h, .s6 .copy .h { font-size: 70px; }
+  .copy .sub { font-size: 18px; line-height: 1.55; color: var(--olive-muted); max-width: 46ch; margin-bottom: 34px; }
+  .copy .ctas { display: flex; gap: 12px; margin-bottom: 26px; }
+
+  /* the isometric stack */
+  .iso { position: absolute; left: 1010px; top: 470px; width: 0; height: 0; }
+  .rig { position: absolute; left: -420px; top: -241px; width: 840px; height: 482px; transform-style: preserve-3d; transform: scale(.66) rotateX(56deg) rotateZ(-36deg); }
+  .sheet { position: absolute; inset: 0; border-radius: 14px; transform-style: preserve-3d; }
+  .sheet.base { background: var(--paper); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -20px rgba(28,31,23,.35); overflow: hidden; }
+  .sheet.design { transform: translateZ(150px); background: rgba(241,233,216,.72); box-shadow: 0 0 0 1px var(--line), 0 30px 50px -24px rgba(28,31,23,.3); overflow: hidden; }
+  .sheet.design .ms { background: transparent; }
+  .sheet.design .m-cards { display: none; }
+  .sheet.ghost { transform: translateZ(300px); box-shadow: inset 0 0 0 2px rgba(28,31,23,.22); border: 0; background: rgba(241,233,216,.18); }
+  .label { position: absolute; z-index: 8; font: 500 13px/1 var(--body); color: var(--espresso); display: flex; align-items: center; gap: 10px; }
+  .label::before { content: ""; width: 36px; height: 1px; background: var(--espresso); opacity: .5; }
+
+  /* step 6: the stack has collapsed into one flat page */
+  .flat { position: absolute; left: 640px; top: 196px; width: 840px; height: 520px; border-radius: 14px; overflow: hidden; background: var(--paper); box-shadow: var(--shadow-soft); transform: scale(.86); transform-origin: top left; }
+  .ph { left: 1210px; top: 380px; transform: scale(.86); transform-origin: top left; }
+  .tst { left: 1060px; top: 140px; z-index: 12; }
+
+  @media (max-width: 700px) {
+    .copy { left: 20px; right: 20px; width: auto; top: 92px; }
+    .copy .steps { margin-bottom: 18px; }
+    .copy .h, .s3 .copy .h, .s6 .copy .h { font-size: 42px; margin-bottom: 16px; }
+    .copy .sub { font-size: 16px; margin-bottom: 24px; }
+    .copy .ctas { flex-direction: column; align-items: stretch; margin-bottom: 18px; }
+    .copy .ctas .btn { justify-content: center; }
+    .iso { left: 200px; top: 760px; }
+    .s3 .iso { top: 560px; }
+    .rig { transform: scale(.34) rotateX(56deg) rotateZ(-36deg); }
+    .label { display: none; }
+    .flat { display: none; }
+    .ph { left: 50%; top: 320px; transform: translateX(-50%) scale(1.05); transform-origin: top center; }
+    .tst { left: 20px; right: 20px; width: auto; top: auto; bottom: 28px; }
+    .frag { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="bands"><i style="margin-right:2%"></i><i style="margin-right:14%"></i><i style="margin-right:27%"></i><i style="margin-right:41%"></i><i style="margin-right:56%"></i><i style="margin-right:72%"></i></div>
+  <script>window.WORDMARK = '<span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>DUVEXA';</script>
+  <header class="nav" data-nav></header>
+  <section class="copy" data-copy></section>
+
+  <div class="iso" id="iso"><div class="rig">
+    <div class="sheet base" id="base"></div>
+    <div class="sheet design" id="design" data-show="3"></div>
+    <div class="sheet ghost" data-show="3"></div>
+  </div></div>
+  <div class="label" data-show="3" style="left:1250px;top:520px">Structure</div>
+  <div class="label" data-show="3" style="left:1250px;top:410px">Design</div>
+  <div class="label" data-show="3" style="left:1250px;top:300px;opacity:.55">Interaction · next</div>
+
+  <div class="flat" data-show="6">
+    <div class="chrome"><i></i><i></i><i></i><span class="url">praxis-muster.ch</span><span class="live">Live</span></div>
+    <div class="screen" id="flatScreen"></div>
+  </div>
+  <div class="phone ph" data-phone data-show="6"></div>
+  <div class="toast tst" data-show="6" data-toast></div>
+  <div class="frag" data-show="6" style="left:600px;top:700px">✓ Mobile-ready</div>
+
+  <script src="shared.js"></script>
+  <script>
+    const ALL = ["nav", "hero", "img", "cards"];
+    document.getElementById("base").innerHTML = STEP === 1 ? miniSite({ step: 1 }) : miniSite({ step: 3, wire: ALL });
+    document.getElementById("design").innerHTML = miniSite({ step: 3 });
+    document.getElementById("flatScreen").innerHTML = miniSite({ step: 6 });
+    if (STEP === 6) document.getElementById("iso").style.display = "none";
+  </script>
+</body>
+</html>

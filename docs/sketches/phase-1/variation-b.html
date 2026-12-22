@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variation B · The Window</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --display: "Instrument Serif", Georgia, serif; }
+  .wordmark { font-weight: 400; font-size: 26px; letter-spacing: .2em; }
+  .bg { position: absolute; inset: 0; background: var(--sand); }
+  .s3 .bg, .s6 .bg { background: var(--matcha); }
+  /* diagonal wipe: a sand sheet cutting across the scene from the top-left */
+  .diag { position: absolute; inset: 0; background: var(--sand); clip-path: polygon(0 0, 74% 0, 44% 100%, 0 100%); display: none; }
+  .s3 .diag { display: block; }
+
+  .copy { position: absolute; z-index: 10; left: 50%; transform: translateX(-50%); top: 128px; width: 1000px; text-align: center; }
+  .copy .steps { justify-content: center; margin-bottom: 22px; }
+  .copy .h { font: 400 92px/0.98 var(--display); letter-spacing: -.015em; margin: 0 auto 22px; max-width: 15ch; }
+  .copy .h em { font-style: italic; }
+  .copy .sub { font-size: 18px; line-height: 1.55; color: var(--olive-muted); max-width: 58ch; margin: 0 auto 30px; }
+  .copy .ctas { display: flex; gap: 12px; justify-content: center; margin-bottom: 18px; }
+  .s3 .copy, .s6 .copy { top: 112px; }
+  .s3 .copy .h, .s6 .copy .h { font-size: 76px; max-width: none; margin-bottom: 12px; }
+  .s3 .copy .sub, .s6 .copy .sub { margin-bottom: 0; }
+
+  /* the floating window: no device, it rises and settles */
+  .stage { position: absolute; left: 50%; top: 0; perspective: 1800px; }
+  .win { position: absolute; width: 840px; height: 520px; left: -420px; border-radius: 14px; overflow: hidden; background: var(--paper); box-shadow: var(--shadow-soft); transform-origin: 50% 0; }
+  .s1 .win { top: 696px; transform: scale(1.06) rotateX(18deg); }
+  .s3 .win { top: 300px; transform: scale(1.0) rotateX(6deg); }
+  .s6 .win { top: 300px; left: -480px; transform: scale(1.0); }
+  .narrow { position: absolute; width: 230px; height: 470px; border-radius: 14px; overflow: hidden; background: var(--paper); box-shadow: var(--shadow-soft); }
+  .narrow .chrome { height: 30px; } .narrow .chrome .url { width: 70%; font-size: 9px; height: 18px; }
+  .narrow .pm { top: 30px; padding-top: 18px; }
+  .s6 .narrow { top: 380px; left: 300px; }
+  .tst { left: 50%; margin-left: 150px; top: 262px; z-index: 12; }
+
+  @media (max-width: 700px) {
+    .copy { left: 20px; right: 20px; width: auto; transform: none; top: 92px; text-align: left; }
+    .copy .steps { justify-content: flex-start; margin-bottom: 18px; }
+    .copy .h, .s3 .copy .h, .s6 .copy .h { font-size: 48px; max-width: none; margin-bottom: 16px; }
+    .copy .sub { font-size: 16px; margin: 0 0 24px; }
+    .copy .ctas { flex-direction: column; align-items: stretch; }
+    .copy .ctas .btn { justify-content: center; }
+    .s3 .copy, .s6 .copy { top: 92px; }
+    .diag { clip-path: polygon(0 0, 100% 0, 100% 30%, 0 62%); }
+    .win { display: none; }
+    .narrow { left: 50% !important; margin-left: -140px; width: 280px; height: 560px; }
+    .s1 .narrow { top: 640px; transform: perspective(1200px) rotateX(16deg); transform-origin: 50% 0; }
+    .s3 .narrow, .s6 .narrow { top: 300px; }
+    .tst { left: 20px; right: 20px; margin: 0; width: auto; top: auto; bottom: 28px; }
+    .frag { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg"></div><div class="diag"></div>
+  <header class="nav" data-nav></header>
+  <section class="copy" data-copy></section>
+
+  <div class="stage">
+    <div class="win">
+      <div class="chrome"><i></i><i></i><i></i><span class="url" id="url"></span><span class="live">Live</span></div>
+      <div class="screen" id="screen"></div>
+    </div>
+    <!-- at step 5 a narrow copy of the window peels off: the same site at phone width, no device frame -->
+    <div class="narrow" id="narrow">
+      <div class="chrome"><span class="url">praxis-muster.ch</span></div>
+      <div id="narrowSite"></div>
+    </div>
+  </div>
+  <div class="toast tst" data-show="6" data-toast></div>
+
+  <div class="frag aa" data-show="3" style="left:180px;top:420px"><em style="font-style:italic">Aa</em></div>
+  <div class="frag" data-show="3" style="left:1150px;top:560px"><span class="sw" style="background:#2F4A2C"></span><span class="sw" style="background:#A8B88A"></span> Palette</div>
+  <div class="frag" data-show="6" style="left:170px;top:620px">✓ Mobile-ready</div>
+
+  <script src="shared.js"></script>
+  <script>
+    document.getElementById("url").textContent = STEP === 1 ? "your-business.ch" : "praxis-muster.ch";
+    document.getElementById("screen").innerHTML = miniSite({ wire: STEP === 3 ? ["cards", "nav"] : [] });
+    const mobile = matchMedia("(max-width: 700px)").matches;
+    const narrow = document.getElementById("narrow");
+    if (!mobile && STEP < 5) narrow.style.display = "none";
+    document.getElementById("narrowSite").innerHTML = STEP === 1
+      ? '<div class="ms"><span class="caret"></span></div>'
+      : phoneSite();
+    if (mobile && STEP === 3) narrow.querySelector(".p-img").style.cssText = "background:none;box-shadow:inset 0 0 0 1.5px rgba(28,31,23,.32);border-radius:8px";
+    if (mobile && STEP === 1) narrow.querySelector(".url").textContent = "your-business.ch";
+    if (STEP === 1) document.querySelector(".copy .h").innerHTML = document.querySelector(".copy .h").innerHTML.replace(/(enquiries|Anfragen)/, "<em>$1</em>");
+  </script>
+</body>
+</html>
