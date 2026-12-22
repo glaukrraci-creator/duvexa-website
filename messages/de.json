@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "homeTitle": "DUVEXA · Websites für Dienstleistungsunternehmen",
+    "homeDescription": "DUVEXA gestaltet und entwickelt schnelle, mobilfreundliche Websites für Zahnarztpraxen, Handwerksbetriebe, Garagen und andere Dienstleister. Zum Fixpreis, und Sie arbeiten direkt mit dem Gründerteam.",
+    "notFoundTitle": "Seite nicht gefunden · DUVEXA"
+  },
+  "a11y": {
+    "skipToContent": "Zum Inhalt springen",
+    "mainNav": "Hauptnavigation",
+    "footerNav": "Fussnavigation",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schliessen",
+    "language": "Sprache",
+    "home": "DUVEXA, Startseite",
+    "opensInNewTab": "(öffnet in neuem Tab)",
+    "storyIndicator": "Schritt {current} von {total}"
+  },
+  "nav": {
+    "work": "Arbeiten",
+    "services": "Leistungen",
+    "process": "Ablauf",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "cta": "Projekt starten"
+  },
+  "languages": { "en": "English", "de": "Deutsch", "sq": "Shqip" },
+  "hero": {
+    "caption": "Alles beginnt mit Ihrem Unternehmen.",
+    "title": "Websites, die Ihrem Unternehmen neue <em>Anfragen</em> bringen.",
+    "text": "Wir gestalten und entwickeln schnelle, mobilfreundliche Websites für Zahnarztpraxen, Handwerksbetriebe, Garagen und andere Dienstleister. Zum Fixpreis, und Sie arbeiten direkt mit dem Gründerteam.",
+    "primaryCta": "Projekt starten",
+    "secondaryCta": "Kostenlose Website-Analyse",
+    "skip": "Zu den Arbeiten"
+  },
+  "story": {
+    "label": "So entsteht eine Website von DUVEXA",
+    "steps": {
+      "s1": { "title": "Alles beginnt mit Ihrem Unternehmen.", "text": "Ihre Leistungen, Ihre Kundschaft und das, was Sie auszeichnet: Dort beginnt jede Website, die wir bauen." },
+      "s2": { "title": "Aufgebaut auf Ihrem Angebot.", "text": "Zuerst die Struktur: Ihre Leistungen, Ihre Preise und der nächste Schritt für Ihre Besucher." },
+      "s3": { "title": "Gestaltet, damit es zu Ihnen passt.", "text": "Farben, Schrift und Bilder, ausgewählt für Ihr Unternehmen statt aus einer Vorlage." },
+      "s4": { "title": "Damit aus Besuchern Kunden werden.", "text": "Klare Buttons, ein einfaches Anfrage- oder Buchungsformular und eine Navigation, die nicht im Weg steht." },
+      "s5": { "title": "Perfekt auf jedem Bildschirm.", "text": "Die meisten Besucher kommen über das Smartphone. Darum gestalten wir jede Seite zuerst dafür." },
+      "s6": { "title": "Live. Und es arbeitet für Sie.", "text": "Online, schnell und gut auffindbar. Bereit für die nächste Anfrage." }
+    },
+    "scene": {
+      "emptyUrl": "ihr-unternehmen.ch",
+      "url": "praxis-muster.ch",
+      "brand": "Praxis Muster",
+      "link1": "Behandlungen",
+      "link2": "Team",
+      "link3": "Preise",
+      "link4": "Kontakt",
+      "book": "Online buchen",
+      "call": "Anrufen",
+      "kicker": "Zahnarztpraxis · Zürich",
+      "heading": "Ruhige, moderne Zahnmedizin.",
+      "text": "Termine in derselben Woche, klare Preise und ein Team, das jeden Schritt erklärt.",
+      "card1": "Kontrolle",
+      "card2": "Dentalhygiene",
+      "card3": "Implantate",
+      "bookingTitle": "Termin buchen",
+      "day1": "Mo",
+      "day2": "Di",
+      "day3": "Mi",
+      "time": "10:00",
+      "email": "Ihre E-Mail",
+      "send": "Anfrage senden",
+      "live": "Live",
+      "toastTitle": "Neue Anfrage",
+      "toastText": "Terminwunsch · gerade eben",
+      "palette": "Farben",
+      "mobileReady": "Mobilfreundlich"
+    }
+  },
+  "work": {
+    "title": "Ausgewählte Arbeiten",
+    "placeholder": "Die Projekte folgen in der nächsten Bauphase."
+  },
+  "footer": {
+    "tagline": "Websites für kleine Dienstleistungsunternehmen, gestaltet und entwickelt von Yllka Dedinca und Glauk Rraci.",
+    "navTitle": "Seiten",
+    "contactTitle": "Kontakt",
+    "whatsapp": "WhatsApp",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "rights": "© {year} DUVEXA. Alle Rechte vorbehalten."
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "Diese Seite gibt es nicht.",
+    "text": "Vielleicht ist der Link veraltet, oder die Seite wurde nie gebaut. Hier geht es zurück.",
+    "home": "Zur Startseite",
+    "contact": "Kontakt aufnehmen"
+  }
+}

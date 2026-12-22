@@ -2,10 +2,10 @@
 
 Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item as answered by writing the answer next to it.
 
-## Decisions for Phase 1 (blocking Phase 2)
+## Decisions from Phase 1
 - [x] Scroll-story variation: **B · The Window** (chosen 2026-12-22)
-- [ ] Sand/matcha arrangement: 1 · Alternating full-width / 2 · Split-screen (§2)
-- [ ] Positioning statement + hero headline: P1 / P2 / P3 (§3)
+- [ ] Sand/matcha arrangement: 1 · Alternating full-width / 2 · Split-screen (§2). **Phase 2 uses 1 provisionally, please confirm.**
+- [ ] Positioning statement + hero headline: P1 / P2 / P3 (§3). **Phase 2 uses P1 provisionally, please confirm.**
 
 ## Studio facts (brief §1)
 - [ ] E-mail address (preferably on the DUVEXA domain)
@@ -38,6 +38,12 @@ Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item 
 - [ ] Confirm the new concept projects (Phase 3 proposes 2–3 fictional brands after a name check)
 - [ ] "Praxis Muster" (a fictional Swiss placeholder business) is used inside the story's illustrated website. Is that acceptable, or do you prefer another fictional name?
 
+## Placeholders live on the site after Phase 2
+- [ ] E-mail is hidden everywhere until you give us one. Contact currently shows WhatsApp only (+383 44 112 011, from the brief).
+- [ ] "Imprint", "Privacy" and "Free website review" links lead to the 404 page until Phase 4 builds those pages.
+- [ ] The section below the story is a placeholder; Phase 3 replaces it with Work, Services, Process, About and Contact.
+- [ ] Logo: the nav and footer use the Instrument Serif wordmark generated in Phase 2. Replace it if you have a logo file.
+
 ## Technical
 - [ ] Resend account + verified sending domain (needed before forms send real e-mails; until then the forms show the e-mail/WhatsApp fallback)
 - [ ] Vercel account / team to deploy to
@@ -45,3 +51,6 @@ Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item 
 ## Translations to review
 - [ ] German and Albanian copy is reviewed by you before launch. Uncertain phrasing will be listed here per phase.
   - Phase 1 sketch, DE: "Kostenlose Website-Analyse" for "Free website review" (alternative: "Kostenloser Website-Check")
+  - Phase 2, DE: "direkt mit dem Gründerteam" for "directly with the two founders" (gender-neutral; alternative: "direkt mit uns beiden")
+  - Phase 2, DE: step 4 "Damit aus Besuchern Kunden werden." uses the generic masculine (alternative: "Damit aus Besuchen Anfragen werden.")
+  - Phase 2, SQ: hero "Uebfaqe që i sjellin biznesit tuaj kërkesa të reja." and the whole story copy need a native check

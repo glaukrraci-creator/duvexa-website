@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "homeTitle": "DUVEXA · Websites for service businesses",
+    "homeDescription": "DUVEXA designs and builds fast, mobile-friendly websites for dental practices, trades, garages and other service businesses. Fixed price, and you work directly with the two founders.",
+    "notFoundTitle": "Page not found · DUVEXA"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main navigation",
+    "footerNav": "Footer navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "home": "DUVEXA, home",
+    "opensInNewTab": "(opens in a new tab)",
+    "storyIndicator": "Step {current} of {total}"
+  },
+  "nav": {
+    "work": "Work",
+    "services": "Services",
+    "process": "Process",
+    "about": "About",
+    "contact": "Contact",
+    "cta": "Start a project"
+  },
+  "languages": { "en": "English", "de": "Deutsch", "sq": "Shqip" },
+  "hero": {
+    "caption": "It starts with your business.",
+    "title": "Websites that bring your business new <em>enquiries</em>.",
+    "text": "We design and build fast, mobile-friendly websites for dental practices, trades, garages and other service businesses. Fixed price, and you work directly with the two founders.",
+    "primaryCta": "Start a project",
+    "secondaryCta": "Free website review",
+    "skip": "Skip to work"
+  },
+  "story": {
+    "label": "How a DUVEXA website comes together",
+    "steps": {
+      "s1": { "title": "It starts with your business.", "text": "Your services, your customers and what makes you the right choice. That is where every website we build begins." },
+      "s2": { "title": "Built around what you offer.", "text": "First the structure: your services, your prices, and the one thing a visitor should do next." },
+      "s3": { "title": "Designed to feel like you.", "text": "Colours, type and images chosen for your business, not taken from a template." },
+      "s4": { "title": "Made to turn visitors into clients.", "text": "Clear buttons, a simple enquiry or booking form, and navigation that stays out of the way." },
+      "s5": { "title": "Perfect on every screen.", "text": "Most of your visitors arrive on a phone, so every page is designed for it first." },
+      "s6": { "title": "Live. And working for you.", "text": "Online, fast and easy to find. Ready for the next enquiry." }
+    },
+    "scene": {
+      "emptyUrl": "your-business.ch",
+      "url": "praxis-muster.ch",
+      "brand": "Praxis Muster",
+      "link1": "Treatments",
+      "link2": "Team",
+      "link3": "Prices",
+      "link4": "Contact",
+      "book": "Book online",
+      "call": "Call us",
+      "kicker": "Dental practice · Zürich",
+      "heading": "Calm, modern dental care.",
+      "text": "Same-week appointments, clear prices and a team that explains every step.",
+      "card1": "Check-ups",
+      "card2": "Hygiene",
+      "card3": "Implants",
+      "bookingTitle": "Book an appointment",
+      "day1": "Mon",
+      "day2": "Tue",
+      "day3": "Wed",
+      "time": "10:00",
+      "email": "Your e-mail",
+      "send": "Send request",
+      "live": "Live",
+      "toastTitle": "New enquiry",
+      "toastText": "Appointment request · just now",
+      "palette": "Palette",
+      "mobileReady": "Mobile-ready"
+    }
+  },
+  "work": {
+    "title": "Selected work",
+    "placeholder": "Projects are added in the next build phase."
+  },
+  "footer": {
+    "tagline": "Websites for small service businesses, designed and built by Yllka Dedinca and Glauk Rraci.",
+    "navTitle": "Pages",
+    "contactTitle": "Contact",
+    "whatsapp": "WhatsApp",
+    "imprint": "Imprint",
+    "privacy": "Privacy Policy",
+    "rights": "© {year} DUVEXA. All rights reserved."
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "This page isn’t here.",
+    "text": "The link may be out of date, or this page was never built. Let’s get you back on track.",
+    "home": "Back to the homepage",
+    "contact": "Contact us"
+  }
+}

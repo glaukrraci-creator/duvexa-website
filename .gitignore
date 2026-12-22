@@ -15,3 +15,9 @@ test-results/
 .DS_Store
 # third-party skill whose licence forbids redistribution; reinstall via skills-lock.json
 .claude/skills/transitions-dev/
+
+# Generated
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/

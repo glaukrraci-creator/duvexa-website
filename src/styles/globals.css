@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "./motion.css";
+@import "./story.css";
+@import "./chrome.css";
+
+/* ------------------------------------------------------------------
+   Design tokens. Palette fixed by the brief; derived shades only, no new hues.
+   Contrast (WCAG): espresso/sand 11.96 · espresso/matcha 7.86 · olive-muted/sand 7.37
+   olive-muted/matcha 4.85 · forest/sand 7.04 · forest/matcha 4.63 · on-forest/forest 7.04
+   ------------------------------------------------------------------ */
+@theme {
+  --color-sand: #E6D9BF;
+  --color-matcha: #A8B88A;
+  --color-forest: #2F4A2C;
+  --color-on-forest: #E6D9BF;
+  --color-espresso: #1C1F17;
+  --color-olive-muted: #3F4234;
+  /* derived */
+  --color-paper: #F1E9D8;        /* sand lifted toward white: inner surfaces */
+  --color-sand-deep: #D9C9A9;    /* sand darkened: chrome, dividers */
+  --color-matcha-deep: #93A574;  /* matcha darkened: image fills */
+  --color-forest-hover: #263E24; /* forest mixed ~12% toward espresso */
+  --color-line: rgb(28 31 23 / 0.14);
+  --color-line-strong: rgb(28 31 23 / 0.32);
+
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* type scale (fluid) */
+  --text-display-xl: clamp(2.75rem, min(1.2rem + 4.6vw, 10.5svh), 5.75rem);
+  --text-display-l: clamp(2.25rem, 1.3rem + 2.8vw, 4rem);
+  --text-display-m: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  --text-title: 1.5rem;
+  --text-body-l: 1.125rem;
+  --text-label: 0.8125rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-soft: 0 1px 2px rgb(28 31 23 / 0.06), 0 12px 32px -8px rgb(28 31 23 / 0.18), 0 40px 80px -24px rgb(28 31 23 / 0.22);
+  --shadow-small: 0 8px 24px -8px rgb(28 31 23 / 0.25);
+
+  --breakpoint-wide: 48rem;
+}
+
+:root {
+  --nav-h: 4rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-pad: clamp(4rem, 10vw, 10rem);
+  color-scheme: light;
+}
+@media (min-width: 48rem) {
+  :root { --nav-h: 4.75rem; }
+}
+
+html {
+  background: var(--color-sand);
+  color: var(--color-espresso);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--color-forest); color: var(--color-on-forest); }
+
+/* 41 · focus ring: keyboard only, never animated */
+:where(a, button, input, select, textarea, summary, [tabindex]) { outline: none; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: 4px;
+}
+
+/* ---------------- buttons (39 · button press and hover) ---------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 3.125rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale var(--press-release) var(--press-ease),
+    background-color var(--press-hover-out) ease,
+    color var(--press-hover-out) ease,
+    box-shadow var(--press-hover-out) ease;
+}
+.btn:active {
+  scale: var(--press-scale);
+  transition-duration: var(--press-dur), var(--press-hover-in), var(--press-hover-in), var(--press-hover-in);
+}
+.btn-primary { background: var(--color-forest); color: var(--color-on-forest); }
+.btn-secondary { color: var(--color-espresso); box-shadow: inset 0 0 0 1.5px var(--color-espresso); }
+.btn-sm { min-height: 2.5rem; padding: 0 1.125rem; font-size: 0.875rem; }
+.btn .btn-arrow { transition: translate var(--press-hover-out) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: var(--color-forest-hover); }
+  .btn-secondary:hover { background: rgb(28 31 23 / 0.06); }
+  .btn:hover { transition-duration: var(--press-release), var(--press-hover-in), var(--press-hover-in), var(--press-hover-in); }
+  .btn:hover .btn-arrow { translate: 3px 0; transition-duration: var(--press-hover-in); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { scale: none; }
+  .btn:hover .btn-arrow { translate: none; }
+}
+
+.link-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: rgb(28 31 23 / 0.45);
+  transition: text-decoration-color var(--press-hover-out) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .link-underline:hover { text-decoration-color: currentColor; transition-duration: var(--press-hover-in); }
+}
+
+.container-x { padding-inline: var(--gutter); max-width: 90rem; margin-inline: auto; }

@@ -1,12 +1,12 @@
 # DUVEXA: concept and architecture (Phase 1)
 
-Status: **variation chosen (B · The Window, 2026-12-22); waiting for** the sand/matcha arrangement and the positioning statement. The answers will be recorded at the top of this file and are binding from Phase 2 on.
+Status: **variation chosen (B · The Window, 2026-12-22).** Arrangement and positioning were not answered before `continue to phase 2`, so Phase 2 uses the recommended options **provisionally** (marked below). Both are cheap to change until Phase 3 builds the remaining sections.
 
 | Decision | Options | Chosen |
 |---|---|---|
 | Scroll-story variation | A · The Desk / B · The Window / C · The Stack | **B · The Window** (Instrument Serif) |
-| Sand/matcha 50/50 arrangement | 1 · Alternating full-width / 2 · Split-screen | _pending_ |
-| Positioning statement + hero headline | P1 / P2 / P3 | _pending_ |
+| Sand/matcha 50/50 arrangement | 1 · Alternating full-width / 2 · Split-screen | **1 · Alternating full-width**, _provisional, please confirm_ |
+| Positioning statement + hero headline | P1 / P2 / P3 | **P1** ("Websites that bring your business new enquiries."), _provisional, please confirm_ |
 
 Sketch sources: `docs/sketches/phase-1/` (static HTML, not production code). Screenshots: `docs/screenshots/phase-1/`.
 File names: `{A|B|C}-{1440|390}-s-{1|3|6}.png`, with `_l-de` for the German step 1.
@@ -158,3 +158,17 @@ URL `https://octadent-demo.vercel.app/sq`. What it really has:
 - Dark navy/cyan visual style, clearly different from DUVEXA's own palette.
 
 ⚠ The demo shows **what appear to be the real lab's phone, e-mail, address and Instagram**. Before we show it on our site, we need to know whether that is approved (see CONTENT_TODO).
+
+---
+
+## 6. Phase 2 implementation decisions (2026-12-22)
+
+- **Pinning with CSS `position: sticky`, not ScrollTrigger `pin`.** The story section is pre-sized in CSS (`html.motion-ok .story { height: 600lvh }`, 500lvh on phones), and the stage sticks inside it. Because nothing depends on JS for the layout, there is no layout shift when the animation code arrives later, and no pin-spacer jitter on iOS. Trade-off: the scroll length is fixed in CSS instead of being computed by ScrollTrigger, so the CSS height and the timeline length (5.4 units) must change together.
+- **Progressive enhancement.** An inline head script adds `html.motion-ok` only if JS runs, `prefers-reduced-motion` is off and the window is at least 480 px tall. Without it the page shows six static frames (`.story-stills`) in normal reading order. The initial CSS state is step 1, so the hero H1 and both CTAs are complete before any script runs.
+- **When the motion code loads** (`src/lib/motion-schedule.ts`): on the first sign of intent (scroll, wheel, touch, pointer down, key) or 3.5 s after `load` plus idle, whichever comes first. If the page opens already scrolled (reload, `/#contact`), it loads at once. Module evaluation and timeline building are split into two tasks. Reason: loading it right after hydration added a ~400 ms long task (4× CPU) during start-up and pushed mobile Lighthouse Performance below 85.
+- **Fonts:** only the `latin` subset of Inter and Instrument Serif. It covers ë ç ä ö ü (Latin-1). `latin-ext` only added three more font preloads on the critical path.
+- **One scene, sized in `em`:** the illustrated website scales with one `font-size`, so desktop, tablet and phone use the same DOM with different sizes and timelines (`gsap.matchMedia`, breakpoint 48rem).
+- **Low-power devices** (≤4 cores, ≤4 GB memory or Save-Data) get the same story without the blur on headline swaps and with direct scrubbing (`scrub: true` instead of 0.6 s smoothing).
+- **Lenis** smooths wheel input only (`syncTouch: false`): touch keeps native scrolling. It stops while the mobile menu is open.
+- **Motion-token deviation:** `--ease-out` and `--ease-in-out` use the emil-design-eng curves (stronger than transitions-dev's defaults), because emil-design-eng wins on conflicts. GSAP uses the same curves as CustomEases, checked by `tests/tokens.spec.ts`.
+- **Language links:** visible text "EN / DE / SQ", plus a screen-reader-only full name ("Deutsch"), so the accessible name contains the visible label (axe `label-content-name-mismatch`).

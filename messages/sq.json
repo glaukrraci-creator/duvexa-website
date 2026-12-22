@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "homeTitle": "DUVEXA · Uebfaqe për biznese shërbimesh",
+    "homeDescription": "DUVEXA dizajnon dhe ndërton uebfaqe të shpejta dhe të përshtatura për celular për klinika dentare, zejtarë, autoservise dhe biznese të tjera shërbimesh. Me çmim fiks, dhe punoni drejtpërdrejt me dy themeluesit.",
+    "notFoundTitle": "Faqja nuk u gjet · DUVEXA"
+  },
+  "a11y": {
+    "skipToContent": "Kalo te përmbajtja",
+    "mainNav": "Navigimi kryesor",
+    "footerNav": "Navigimi në fund të faqes",
+    "openMenu": "Hapni menynë",
+    "closeMenu": "Mbyllni menynë",
+    "language": "Gjuha",
+    "home": "DUVEXA, faqja kryesore",
+    "opensInNewTab": "(hapet në skedë të re)",
+    "storyIndicator": "Hapi {current} nga {total}"
+  },
+  "nav": {
+    "work": "Punët",
+    "services": "Shërbimet",
+    "process": "Procesi",
+    "about": "Rreth nesh",
+    "contact": "Kontakt",
+    "cta": "Nisni një projekt"
+  },
+  "languages": { "en": "English", "de": "Deutsch", "sq": "Shqip" },
+  "hero": {
+    "caption": "Gjithçka nis nga biznesi juaj.",
+    "title": "Uebfaqe që i sjellin biznesit tuaj <em>kërkesa</em> të reja.",
+    "text": "Dizajnojmë dhe ndërtojmë uebfaqe të shpejta dhe të përshtatura për celular për klinika dentare, zejtarë, autoservise dhe biznese të tjera shërbimesh. Me çmim fiks, dhe punoni drejtpërdrejt me dy themeluesit.",
+    "primaryCta": "Nisni një projekt",
+    "secondaryCta": "Analizë falas e uebfaqes",
+    "skip": "Kalo te punët"
+  },
+  "story": {
+    "label": "Si krijohet një uebfaqe nga DUVEXA",
+    "steps": {
+      "s1": { "title": "Gjithçka nis nga biznesi juaj.", "text": "Shërbimet tuaja, klientët tuaj dhe ajo që ju dallon. Aty nis çdo uebfaqe që ndërtojmë." },
+      "s2": { "title": "E ndërtuar rreth asaj që ofroni.", "text": "Fillimisht struktura: shërbimet, çmimet dhe hapi i radhës për vizitorin." },
+      "s3": { "title": "E dizajnuar që t’ju ngjajë juve.", "text": "Ngjyra, shkrim dhe imazhe të zgjedhura për biznesin tuaj, jo nga një shabllon." },
+      "s4": { "title": "E bërë që vizitorët të bëhen klientë.", "text": "Butona të qartë, një formular i thjeshtë për kërkesa ose rezervime dhe një navigim që nuk pengon." },
+      "s5": { "title": "E përsosur në çdo ekran.", "text": "Shumica e vizitorëve vijnë nga celulari, prandaj çdo faqe e dizajnojmë fillimisht për të." },
+      "s6": { "title": "Live. Dhe punon për ju.", "text": "Online, e shpejtë dhe e lehtë për t’u gjetur. Gati për kërkesën e radhës." }
+    },
+    "scene": {
+      "emptyUrl": "biznesi-juaj.com",
+      "url": "praxis-muster.ch",
+      "brand": "Praxis Muster",
+      "link1": "Trajtimet",
+      "link2": "Ekipi",
+      "link3": "Çmimet",
+      "link4": "Kontakt",
+      "book": "Rezervoni online",
+      "call": "Na telefononi",
+      "kicker": "Klinikë dentare · Zürich",
+      "heading": "Kujdes dentar i qetë dhe modern.",
+      "text": "Termine brenda javës, çmime të qarta dhe një ekip që shpjegon çdo hap.",
+      "card1": "Kontrolle",
+      "card2": "Higjiena",
+      "card3": "Implante",
+      "bookingTitle": "Rezervoni një termin",
+      "day1": "Hën",
+      "day2": "Mar",
+      "day3": "Mër",
+      "time": "10:00",
+      "email": "Email-i juaj",
+      "send": "Dërgoni kërkesën",
+      "live": "Live",
+      "toastTitle": "Kërkesë e re",
+      "toastText": "Kërkesë për termin · tani",
+      "palette": "Ngjyrat",
+      "mobileReady": "Gati për celular"
+    }
+  },
+  "work": {
+    "title": "Punë të përzgjedhura",
+    "placeholder": "Projektet shtohen në fazën e ardhshme të ndërtimit."
+  },
+  "footer": {
+    "tagline": "Uebfaqe për biznese të vogla shërbimesh, të dizajnuara dhe ndërtuara nga Yllka Dedinca dhe Glauk Rraci.",
+    "navTitle": "Faqet",
+    "contactTitle": "Kontakt",
+    "whatsapp": "WhatsApp",
+    "imprint": "Të dhënat ligjore",
+    "privacy": "Politika e privatësisë",
+    "rights": "© {year} DUVEXA. Të gjitha të drejtat e rezervuara."
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "Kjo faqe nuk ekziston.",
+    "text": "Lidhja mund të jetë e vjetër, ose kjo faqe nuk është ndërtuar kurrë. Ja si të ktheheni.",
+    "home": "Kthehuni në faqen kryesore",
+    "contact": "Na kontaktoni"
+  }
+}
