@@ -97,11 +97,12 @@
   "work": {
     "kicker": "Arbeiten",
     "title": "Ausgewählte Arbeiten",
-    "text": "Eine Live-Demo, die wir für ein Dentallabor gebaut haben, und Konzeptprojekte für die Branchen, für die wir arbeiten. Konzepte sind immer als Konzepte gekennzeichnet.",
+    "text": "Eine Live-Demo für ein Dentallabor, unsere eigene HR-App und Konzeptprojekte für die Branchen, mit denen wir arbeiten. Konzepte sind immer als Konzepte gekennzeichnet.",
     "labels": {
       "concept": "Konzeptprojekt",
       "demo": "Live-Demo",
-      "client": "Kundenprojekt"
+      "client": "Kundenprojekt",
+      "product": "Eigenes Produkt"
     },
     "view": "Projekt ansehen",
     "back": "Alle Arbeiten",

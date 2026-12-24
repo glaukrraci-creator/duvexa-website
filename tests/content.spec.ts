@@ -34,7 +34,7 @@ test("German copy uses ss, never ß", () => {
 
 test("every project has a visible type and either screenshots or a mock-up", () => {
   for (const p of projects) {
-    expect(["concept", "demo", "client"]).toContain(p.type);
+    expect(["concept", "demo", "client", "product"]).toContain(p.type);
     expect(Boolean(p.shots?.desktop.length || p.mockup), p.slug).toBe(true);
   }
 });

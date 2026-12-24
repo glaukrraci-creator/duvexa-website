@@ -40,16 +40,21 @@ export async function PhoneScreen({ project, locale, shot, sizes }: { project: P
   );
 }
 
+/** True when the project has something to show in a phone window (a phone screenshot or a mock-up). */
+export const hasPhone = (p: Project) => Boolean(p.mockup || p.shots?.mobile.length);
+
 /** Card visual: desktop window with the phone-width window overlapping it, as in step 5 of the story. */
 export async function ProjectVisual({ project, locale }: { project: Project; locale: Locale }) {
   return (
-    <div className="pv">
+    <div className={hasPhone(project) ? "pv" : "pv pv-solo"}>
       <div className="pv-desk" data-settle="desk">
         <DesktopScreen project={project} locale={locale} sizes="(min-width: 64rem) 50vw, 86vw" />
       </div>
-      <div className="pv-phone" data-settle="phone">
-        <PhoneScreen project={project} locale={locale} sizes="(min-width: 64rem) 13vw, 26vw" />
-      </div>
+      {hasPhone(project) && (
+        <div className="pv-phone" data-settle="phone">
+          <PhoneScreen project={project} locale={locale} sizes="(min-width: 64rem) 13vw, 26vw" />
+        </div>
+      )}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { storyReady } from "./helpers";
 test.describe("work, services, process", () => {
   test("work list shows every project with its honesty label", async ({ page }) => {
     await page.goto("/en");
-    await expect(page.locator("#work .wk")).toHaveCount(5);
+    await expect(page.locator("#work .wk")).toHaveCount(6);
     await expect(page.locator("#work .tag", { hasText: "Live demo" })).toHaveCount(1);
     await expect(page.locator("#work .tag", { hasText: "Concept project" })).toHaveCount(4);
   });
@@ -54,6 +54,14 @@ test.describe("work, services, process", () => {
     await expect(page.locator(".pd-hero .tag")).toHaveText(/Concept project/);
     await expect(page.locator("#pd-features")).toHaveText("Features");
     await expect(page.getByText("We built it as a working prototype")).toBeVisible();
+  });
+
+  test("own product is labelled as our product, with demo-data note and no live link", async ({ page }) => {
+    await page.goto("/de/work/hr-portal");
+    await expect(page.locator(".pd-hero .tag")).toHaveText("Eigenes Produkt");
+    await expect(page.getByText("Es ist kein Kundenprojekt")).toBeVisible();
+    await expect(page.locator(".pd-phone")).toHaveCount(0);
+    await expect(page.locator(".pd-hero a[target=_blank]")).toHaveCount(0);
   });
 
   test("unknown project is a 404", async ({ page }) => {

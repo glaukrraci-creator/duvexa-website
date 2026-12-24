@@ -47,7 +47,9 @@ Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item 
   - Flussberg Haustechnik (plumbing & heating), `flussberg-haustechnik.ch`
   - Garage Talgrund (car garage), `garage-talgrund.ch`
   Rejected names: "Linthmatt" (too close to an existing dental practice), "Kalkbach" (close to a place name). The `.ch` domains appear only inside the drawn mockups; they are not links.
-- [ ] HR app: github.com/glaukrraci-creator/hr-app returns 404 without login (checked twice on 2026-12-24); the account shows only 3 public repos (blackout-heist, Fillimi_JavaII, Ushtrime_ProgramimiWWW). Please make it public, or send the deployed URL and 2–3 screenshots. Until then it is not shown.
+- [x] HR app (2026-12-24): repo is public now. Shown as "HR Portal" with the new label **Own product** (not client work, no live link), using three of the repo's own screenshots (demo data only, fictional people). Technologies from package.json: Next.js, TypeScript, SQLite, Tailwind CSS, Recharts, jsPDF.
+- [ ] HR Portal: is there a deployed demo we may link to? A phone screenshot would let the card show the phone window like the others.
+- [ ] HR Portal: the app's own landing page names Glauk as maker and shows prices (3'900 / 5'900 / 69 per month). Should our site mention that it is for sale, and at what price?
 - [x] Online shop prototype (from SmartElectronicsWebsite.zip, 2026-12-24): shown ONLY as the concept "Volthalde" (fictional Swiss e-bike and e-scooter shop, name web-checked, no matches) with a drawn mock-up. Nothing of the business it was made for appears on the site (no name, logo, photos, products, contacts); a test checks every language for it.
 - [x] Volthalde: fictional name approved (2026-12-24). Description "a working online shop we built as an example" not yet confirmed.
 - [ ] "Praxis Muster" (a fictional Swiss placeholder business) is used inside the story's illustrated website. Is that acceptable, or do you prefer another fictional name?

@@ -97,11 +97,12 @@
   "work": {
     "kicker": "Punët",
     "title": "Punë të përzgjedhura",
-    "text": "Një demo live që e ndërtuam për një laborator dentar dhe projekte koncept për industritë me të cilat punojmë. Konceptet shënohen gjithmonë si koncepte.",
+    "text": "Një demo live që e ndërtuam për një laborator dentar, aplikacioni ynë HR dhe projekte koncept për industritë me të cilat punojmë. Konceptet shënohen gjithmonë si koncepte.",
     "labels": {
       "concept": "Projekt koncept",
       "demo": "Demo live",
-      "client": "Projekt klienti"
+      "client": "Projekt klienti",
+      "product": "Produkt i yni"
     },
     "view": "Shihni projektin",
     "back": "Të gjitha punët",

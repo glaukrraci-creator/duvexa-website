@@ -97,11 +97,12 @@
   "work": {
     "kicker": "Work",
     "title": "Selected work",
-    "text": "A live demo we built for a dental laboratory, and concept projects for the industries we work with. Concepts are always marked as concepts.",
+    "text": "A live demo we built for a dental laboratory, our own HR app, and concept projects for the industries we work with. Concepts are always marked as concepts.",
     "labels": {
       "concept": "Concept project",
       "demo": "Live demo",
-      "client": "Client project"
+      "client": "Client project",
+      "product": "Own product"
     },
     "view": "View project",
     "back": "All work",

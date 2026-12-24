@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { SectionMotion } from "@/components/sections/SectionMotion";
 import { ProjectLabel } from "@/components/work/ProjectLabel";
-import { DesktopScreen, PhoneScreen } from "@/components/work/ProjectVisual";
+import { DesktopScreen, hasPhone, PhoneScreen } from "@/components/work/ProjectVisual";
 import { getProject, projects } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -70,13 +70,15 @@ export default async function ProjectPage({ params }: Params) {
           </div>
           <div className="container-x">
             <h2 className="sr-only">{t("screens")}</h2>
-            <div className="pd-screens">
+            <div className={hasPhone(project) ? "pd-screens" : "pd-screens pd-screens-solo"}>
               <div className="pd-desk" data-settle="desk">
                 <DesktopScreen project={project} locale={locale} sizes="(min-width: 64rem) 66vw, 92vw" eager />
               </div>
-              <div className="pd-phone" data-settle="phone">
-                <PhoneScreen project={project} locale={locale} sizes="(min-width: 64rem) 20vw, 34vw" />
-              </div>
+              {hasPhone(project) && (
+                <div className="pd-phone" data-settle="phone">
+                  <PhoneScreen project={project} locale={locale} sizes="(min-width: 64rem) 20vw, 34vw" />
+                </div>
+              )}
             </div>
             {extraShots.map((shot) => (
               <div className="pd-desk pd-desk-more" data-settle="desk" key={shot.src}>

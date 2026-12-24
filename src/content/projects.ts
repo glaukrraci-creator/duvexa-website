@@ -3,13 +3,14 @@
  * to replace a concept with a real client project, edit its entry here and add its images
  * under public/work/<slug>/. Texts are written per language: { en, de, sq }.
  *
- * Honesty rules: `type` drives the visible label ("Concept project" / "Live demo" / "Client project")
+ * Honesty rules: `type` drives the visible label ("Concept project" / "Live demo" / "Client project" / "Own product")
  * in every language. Never add results, numbers or quotes that did not happen.
  */
 import type { Locale } from "@/i18n/routing";
 
 export type L = Record<Locale, string>;
-export type ProjectType = "concept" | "demo" | "client";
+/** product = software we designed and built ourselves and offer as a product (not client work, no live link). */
+export type ProjectType = "concept" | "demo" | "client" | "product";
 
 /** A real screenshot (public/…). Width and height are the file's pixel size. */
 export type Shot = { src: string; width: number; height: number; alt: L };
@@ -161,6 +162,52 @@ export const projects: Project[] = [
           },
         },
       ],
+    },
+  },
+  {
+    // Our own product (repo: github.com/glaukrraci-creator/hr-app). Screenshots show demo data only.
+    slug: "hr-portal",
+    title: "HR Portal",
+    type: "product",
+    industry: { en: "HR software for small businesses", de: "HR-Software für kleine Unternehmen", sq: "Softuer HR për biznese të vogla" },
+    location: { en: "Web app, German interface", de: "Web-App, Oberfläche auf Deutsch", sq: "Aplikacion web, ndërfaqe në gjermanisht" },
+    summary: {
+      en: "Our own web app for running a small team: staff, tasks, time tracking, leave, payslips and documents in one portal.",
+      de: "Unsere eigene Web-App für die Führung eines kleinen Teams: Mitarbeitende, Aufgaben, Zeiterfassung, Urlaub, Lohnabrechnungen und Dokumente in einem Portal.",
+      sq: "Aplikacioni ynë web për menaxhimin e një ekipi të vogël: punonjësit, detyrat, orari, pushimet, pagat dhe dokumentet në një portal.",
+    },
+    note: {
+      en: "Our own product: we designed and built it ourselves. It is not client work. The screenshots show demo data; the people and companies in them are fictional.",
+      de: "Unser eigenes Produkt: Wir haben es selbst gestaltet und gebaut. Es ist kein Kundenprojekt. Die Screenshots zeigen Demodaten; Personen und Firmen darin sind fiktiv.",
+      sq: "Produkti ynë: e kemi dizajnuar dhe ndërtuar vetë. Nuk është projekt për klient. Screenshot-et tregojnë të dhëna demo; personat dhe firmat në to janë fiktive.",
+    },
+    problem: {
+      en: "Many small businesses run their team with spreadsheets, paper and chat messages: who is working today, who is on leave, which tasks are open and where last month's payslip is.",
+      de: "Viele kleine Unternehmen führen ihr Team mit Tabellen, Papier und Chatnachrichten: Wer arbeitet heute, wer hat Urlaub, welche Aufgaben sind offen, und wo ist die Lohnabrechnung vom letzten Monat?",
+      sq: "Shumë biznese të vogla e menaxhojnë ekipin me tabela, letra dhe mesazhe: kush punon sot, kush është me pushim, cilat detyra janë të hapura dhe ku është paga e muajit të kaluar.",
+    },
+    approach: {
+      en: "One portal with two views. The office sees who is clocked in, what is waiting for approval and which tasks are overdue, and approves leave right from the overview. Employees clock in, accept and finish their tasks, and find their payslips and documents.",
+      de: "Ein Portal mit zwei Ansichten. Das Büro sieht, wer eingestempelt ist, was auf Freigabe wartet und welche Aufgaben überfällig sind, und genehmigt Urlaub direkt in der Übersicht. Mitarbeitende stempeln ein, übernehmen und erledigen ihre Aufgaben und finden ihre Abrechnungen und Dokumente.",
+      sq: "Një portal me dy pamje. Zyra sheh kush është në punë, çfarë pret miratim dhe cilat detyra janë vonuar, dhe i miraton pushimet direkt nga pasqyra. Punonjësit regjistrojnë hyrjen, pranojnë e përfundojnë detyrat, dhe gjejnë pagat e dokumentet e tyre.",
+    },
+    features: [
+      { en: "Two portals: one for the office, one for employees", de: "Zwei Portale: eines für das Büro, eines für die Mitarbeitenden", sq: "Dy portale: një për zyrën, një për punonjësit" },
+      { en: "Employees, departments, clients, projects and tasks; tasks are accepted, started and completed", de: "Mitarbeitende, Abteilungen, Kunden, Projekte und Aufgaben; Aufgaben werden angenommen, gestartet und abgeschlossen", sq: "Punonjës, departamente, klientë, projekte dhe detyra; detyrat pranohen, fillohen dhe përfundohen" },
+      { en: "Time tracking with clock-in and clock-out, and attendance", de: "Zeiterfassung mit Ein- und Ausstempeln, und Anwesenheit", sq: "Regjistrim i orarit me hyrje e dalje, dhe prezenca" },
+      { en: "Leave requests, approved in one click from the overview", de: "Urlaubsanträge, mit einem Klick in der Übersicht genehmigt", sq: "Kërkesa për pushim, të miratuara me një klikim nga pasqyra" },
+      { en: "Payslips with PDF export, and reports", de: "Lohnabrechnungen mit PDF-Export, und Berichte", sq: "Pagat me eksport në PDF, dhe raporte" },
+      { en: "Notifications, search, documents and announcements; works on phones too", de: "Benachrichtigungen, Suche, Dokumente und Ankündigungen; funktioniert auch auf dem Handy", sq: "Njoftime, kërkim, dokumente dhe njoftime të përgjithshme; punon edhe në telefon" },
+    ],
+    technologies: ["Next.js", "TypeScript", "SQLite", "Tailwind CSS", "Recharts", "jsPDF"],
+    liveUrl: null,
+    shots: {
+      desktop: [
+        { src: "/work/hr-portal/dashboard.webp", width: 1440, height: 900, alt: { en: "HR Portal office overview: who is clocked in, open tasks and leave requests waiting for approval", de: "HR Portal, Übersicht für das Büro: wer eingestempelt ist, offene Aufgaben und Urlaubsanträge zur Freigabe", sq: "Pasqyra e zyrës në HR Portal: kush është në punë, detyrat e hapura dhe kërkesat për pushim që presin miratim" } },
+        { src: "/work/hr-portal/worker.webp", width: 1440, height: 900, alt: { en: "HR Portal employee view: clock in, own tasks and the latest payslip", de: "HR Portal, Ansicht für Mitarbeitende: einstempeln, eigene Aufgaben und letzte Abrechnung", sq: "Pamja e punonjësit në HR Portal: regjistrimi i hyrjes, detyrat e veta dhe paga e fundit" } },
+        { src: "/work/hr-portal/tasks.webp", width: 1440, height: 900, alt: { en: "HR Portal task board with pending, accepted, in-progress and completed tasks", de: "HR Portal, Aufgabenboard mit ausstehenden, angenommenen, laufenden und erledigten Aufgaben", sq: "Tabela e detyrave në HR Portal: në pritje, të pranuara, në punë dhe të përfunduara" } },
+      ],
+      mobile: [],
     },
   },
   {
