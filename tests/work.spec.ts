@@ -60,7 +60,10 @@ test.describe("work, services, process", () => {
     await page.goto("/de/work/hr-portal");
     await expect(page.locator(".pd-hero .tag")).toHaveText("Eigenes Produkt");
     await expect(page.getByText("Es ist kein Kundenprojekt")).toBeVisible();
-    await expect(page.locator(".pd-phone")).toHaveCount(0);
+    await expect(page.locator(".pd-phone img")).toHaveCount(1);
+    await expect(page.locator(".pd-prices")).toContainText(/CHF\s?3['’]900/);
+    await expect(page.locator(".pd-prices")).toContainText(/CHF\s?69/);
+    await expect(page.locator(".pd-prices")).toContainText("auf Anfrage");
     await expect(page.locator(".pd-hero a[target=_blank]")).toHaveCount(0);
   });
 

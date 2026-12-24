@@ -57,6 +57,8 @@ export type Project = {
   liveUrl: L | null;
   shots?: { desktop: Shot[]; mobile: Shot[] };
   mockup?: Mockup;
+  /** Prices, for a product we sell ourselves. `amount: null` = on request. */
+  pricing?: { currency: "CHF"; tiers: { label: L; amount: number | null; unit: L }[]; notes: L[] };
 };
 
 const CONCEPT_STACK = ["Next.js", "TypeScript", "Tailwind CSS"];
@@ -207,7 +209,24 @@ export const projects: Project[] = [
         { src: "/work/hr-portal/worker.webp", width: 1440, height: 900, alt: { en: "HR Portal employee view: clock in, own tasks and the latest payslip", de: "HR Portal, Ansicht für Mitarbeitende: einstempeln, eigene Aufgaben und letzte Abrechnung", sq: "Pamja e punonjësit në HR Portal: regjistrimi i hyrjes, detyrat e veta dhe paga e fundit" } },
         { src: "/work/hr-portal/tasks.webp", width: 1440, height: 900, alt: { en: "HR Portal task board with pending, accepted, in-progress and completed tasks", de: "HR Portal, Aufgabenboard mit ausstehenden, angenommenen, laufenden und erledigten Aufgaben", sq: "Tabela e detyrave në HR Portal: në pritje, të pranuara, në punë dhe të përfunduara" } },
       ],
-      mobile: [],
+      mobile: [
+        { src: "/work/hr-portal/worker-mob.webp", width: 780, height: 1688, alt: { en: "HR Portal on a phone: an employee clocks in and accepts tasks", de: "HR Portal auf dem Handy: Mitarbeitende stempeln ein und übernehmen Aufgaben", sq: "HR Portal në telefon: punonjësi regjistron hyrjen dhe pranon detyra" } },
+      ],
+    },
+    // Same prices as the app's own landing page (hr-app lib/site.ts), confirmed by the founders on 2026-12-24.
+    pricing: {
+      currency: "CHF",
+      tiers: [
+        { label: { en: "Up to 10 employees", de: "Bis 10 Mitarbeitende", sq: "Deri në 10 punonjës" }, amount: 3900, unit: { en: "one-time", de: "einmalig", sq: "një herë" } },
+        { label: { en: "Up to 30 employees", de: "Bis 30 Mitarbeitende", sq: "Deri në 30 punonjës" }, amount: 5900, unit: { en: "one-time", de: "einmalig", sq: "një herë" } },
+        { label: { en: "31 employees or more", de: "Ab 31 Mitarbeitenden", sq: "31 punonjës e më shumë" }, amount: null, unit: { en: "on request", de: "auf Anfrage", sq: "sipas kërkesës" } },
+        { label: { en: "Operation and support (optional)", de: "Betrieb und Support (optional)", sq: "Mirëmbajtja dhe mbështetja (opsionale)" }, amount: 69, unit: { en: "per month", de: "pro Monat", sq: "në muaj" } },
+      ],
+      notes: [
+        { en: "Included in the one-time price: setup with your company name and logo, accounts for the office and employees, onboarding with a video guide, and 30 days of support after the start.", de: "Im Einmalpreis enthalten: Einrichtung mit Ihrem Firmennamen und Logo, Zugänge für Büro und Mitarbeitende, Einschulung per Video-Anleitung und 30 Tage Support nach dem Start.", sq: "Të përfshira në çmimin një herë: konfigurimi me emrin dhe logon e firmës suaj, qasjet për zyrën dhe punonjësit, trajnimi me video-udhëzues dhe 30 ditë mbështetje pas fillimit." },
+        { en: "Operation and support covers hosting, regular backups, bug fixes and updates, and can be cancelled at the end of any month.", de: "Betrieb und Support umfassen Hosting, regelmässige Datensicherung, Fehlerbehebung und Updates und sind jederzeit auf Ende eines Monats kündbar.", sq: "Mirëmbajtja dhe mbështetja përfshijnë hostimin, kopjet rezervë të rregullta, rregullimin e gabimeve dhe përditësimet, dhe mund të anulohen në fund të çdo muaji." },
+        { en: "The features are the same for every team size. All prices are net, in CHF.", de: "Der Funktionsumfang ist bei jeder Teamgrösse derselbe. Alle Preise netto in CHF.", sq: "Funksionet janë të njëjta për çdo madhësi ekipi. Të gjitha çmimet janë neto, në CHF." },
+      ],
     },
   },
   {

@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { SectionMotion } from "@/components/sections/SectionMotion";
 import { ProjectLabel } from "@/components/work/ProjectLabel";
+import { money } from "@/lib/money";
 import { DesktopScreen, hasPhone, PhoneScreen } from "@/components/work/ProjectVisual";
 import { getProject, projects } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
@@ -115,6 +116,30 @@ export default async function ProjectPage({ params }: Params) {
                 {project.technologies.map((x) => <li key={x}>{x}</li>)}
               </ul>
             </section>
+            {project.pricing && (
+              <section className="pd-row" aria-labelledby="pd-pricing">
+                <h2 id="pd-pricing">{t("pricing")}</h2>
+                <div>
+                  <dl className="pd-prices">
+                    {project.pricing.tiers.map((tier) => (
+                      <div key={tier.label.en} className="pd-price">
+                        <dt>{tier.label[locale]}</dt>
+                        <dd>
+                          {tier.amount === null ? (
+                            <strong>{tier.unit[locale]}</strong>
+                          ) : (
+                            <>
+                              <strong>{money(tier.amount, project.pricing!.currency, locale)}</strong> <span>{tier.unit[locale]}</span>
+                            </>
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  {project.pricing.notes.map((n) => <p key={n.en} className="pd-price-note">{n[locale]}</p>)}
+                </div>
+              </section>
+            )}
           </div>
         </div>
 

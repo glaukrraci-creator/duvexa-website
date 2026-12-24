@@ -3,10 +3,8 @@ import { carePlan, everyPackageIncludes, packages } from "@/content/packages";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { Todo } from "@/components/ui/Todo";
+import { money } from "@/lib/money";
 
-const NUMBER_LOCALE: Record<Locale, string> = { en: "en-GB", de: "de-CH", sq: "sq-AL" };
-const money = (n: number, currency: "CHF" | "EUR", locale: Locale) =>
-  new Intl.NumberFormat(NUMBER_LOCALE[locale], { style: "currency", currency, maximumFractionDigits: 0 }).format(n);
 
 /** Packages with starting prices in CHF and EUR on every language (brief §5C). */
 export async function PackagesSection({ locale }: { locale: Locale }) {

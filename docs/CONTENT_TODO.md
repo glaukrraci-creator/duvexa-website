@@ -48,8 +48,9 @@ Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item 
   - Garage Talgrund (car garage), `garage-talgrund.ch`
   Rejected names: "Linthmatt" (too close to an existing dental practice), "Kalkbach" (close to a place name). The `.ch` domains appear only inside the drawn mockups; they are not links.
 - [x] HR app (2026-12-24): repo is public now. Shown as "HR Portal" with the new label **Own product** (not client work, no live link), using three of the repo's own screenshots (demo data only, fictional people). Technologies from package.json: Next.js, TypeScript, SQLite, Tailwind CSS, Recharts, jsPDF.
-- [ ] HR Portal: is there a deployed demo we may link to? A phone screenshot would let the card show the phone window like the others.
-- [ ] HR Portal: the app's own landing page names Glauk as maker and shows prices (3'900 / 5'900 / 69 per month). Should our site mention that it is for sale, and at what price?
+- [x] HR Portal: not online (2026-12-24). Phone screenshot taken by us from a local run with the repo's demo data (employee view).
+- [x] HR Portal prices shown on our site, same as the app's own page (2026-12-24): CHF 3'900 up to 10 employees, CHF 5'900 up to 30, on request from 31, optional CHF 69/month for operation and support; all net, CHF only (no EUR given).
+- [ ] HR Portal: do you also want EUR prices, like the website packages?
 - [x] Online shop prototype (from SmartElectronicsWebsite.zip, 2026-12-24): shown ONLY as the concept "Volthalde" (fictional Swiss e-bike and e-scooter shop, name web-checked, no matches) with a drawn mock-up. Nothing of the business it was made for appears on the site (no name, logo, photos, products, contacts); a test checks every language for it.
 - [x] Volthalde: fictional name approved (2026-12-24). Description "a working online shop we built as an example" not yet confirmed.
 - [ ] "Praxis Muster" (a fictional Swiss placeholder business) is used inside the story's illustrated website. Is that acceptable, or do you prefer another fictional name?
