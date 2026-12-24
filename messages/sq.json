@@ -23,7 +23,11 @@
     "contact": "Kontakt",
     "cta": "Nisni një projekt"
   },
-  "languages": { "en": "English", "de": "Deutsch", "sq": "Shqip" },
+  "languages": {
+    "en": "English",
+    "de": "Deutsch",
+    "sq": "Shqip"
+  },
   "hero": {
     "caption": "Gjithçka nis nga biznesi juaj.",
     "title": "Uebfaqe që i sjellin biznesit tuaj <em>kërkesa</em> të reja.",
@@ -35,12 +39,30 @@
   "story": {
     "label": "Si krijohet një uebfaqe nga DUVEXA",
     "steps": {
-      "s1": { "title": "Gjithçka nis nga biznesi juaj.", "text": "Shërbimet tuaja, klientët tuaj dhe ajo që ju dallon. Aty nis çdo uebfaqe që ndërtojmë." },
-      "s2": { "title": "E ndërtuar rreth asaj që ofroni.", "text": "Fillimisht struktura: shërbimet, çmimet dhe hapi i radhës për vizitorin." },
-      "s3": { "title": "E dizajnuar që t’ju ngjajë juve.", "text": "Ngjyra, shkrim dhe imazhe të zgjedhura për biznesin tuaj, jo nga një shabllon." },
-      "s4": { "title": "E bërë që vizitorët të bëhen klientë.", "text": "Butona të qartë, një formular i thjeshtë për kërkesa ose rezervime dhe një navigim që nuk pengon." },
-      "s5": { "title": "E përsosur në çdo ekran.", "text": "Shumica e vizitorëve vijnë nga celulari, prandaj çdo faqe e dizajnojmë fillimisht për të." },
-      "s6": { "title": "Live. Dhe punon për ju.", "text": "Online, e shpejtë dhe e lehtë për t’u gjetur. Gati për kërkesën e radhës." }
+      "s1": {
+        "title": "Gjithçka nis nga biznesi juaj.",
+        "text": "Shërbimet tuaja, klientët tuaj dhe ajo që ju dallon. Aty nis çdo uebfaqe që ndërtojmë."
+      },
+      "s2": {
+        "title": "E ndërtuar rreth asaj që ofroni.",
+        "text": "Fillimisht struktura: shërbimet, çmimet dhe hapi i radhës për vizitorin."
+      },
+      "s3": {
+        "title": "E dizajnuar që t’ju ngjajë juve.",
+        "text": "Ngjyra, shkrim dhe imazhe të zgjedhura për biznesin tuaj, jo nga një shabllon."
+      },
+      "s4": {
+        "title": "E bërë që vizitorët të bëhen klientë.",
+        "text": "Butona të qartë, një formular i thjeshtë për kërkesa ose rezervime dhe një navigim që nuk pengon."
+      },
+      "s5": {
+        "title": "E përsosur në çdo ekran.",
+        "text": "Shumica e vizitorëve vijnë nga celulari, prandaj çdo faqe e dizajnojmë fillimisht për të."
+      },
+      "s6": {
+        "title": "Live. Dhe punon për ju.",
+        "text": "Online, e shpejtë dhe e lehtë për t’u gjetur. Gati për kërkesën e radhës."
+      }
     },
     "scene": {
       "emptyUrl": "biznesi-juaj.com",
@@ -73,8 +95,35 @@
     }
   },
   "work": {
+    "kicker": "Punët",
     "title": "Punë të përzgjedhura",
-    "placeholder": "Projektet shtohen në fazën e ardhshme të ndërtimit."
+    "text": "Një demo live që e ndërtuam për një laborator dentar dhe projekte koncept për industritë me të cilat punojmë. Konceptet shënohen gjithmonë si koncepte.",
+    "labels": {
+      "concept": "Projekt koncept",
+      "demo": "Demo live",
+      "client": "Projekt klienti"
+    },
+    "view": "Shihni projektin",
+    "back": "Të gjitha punët",
+    "starting": "Pika e nisjes",
+    "approach": "Qasja jonë",
+    "features": "Funksionet",
+    "featuresConcept": "Çfarë tregon koncepti",
+    "technologies": "Teknologjitë",
+    "technologiesConcept": "Si do ta ndërtonim",
+    "conceptNote": "Ky është një projekt koncept: një biznes fiktiv, i dizajnuar për të treguar si do t’i qasemi kësaj industrie. Nuk ka klient të vërtetë dhe nuk ka rezultate për të raportuar.",
+    "live": "Hapni demon live",
+    "screens": "Pamjet kryesore",
+    "desktop": "Desktop",
+    "mobile": "Telefon",
+    "mockDesktop": "{title}: dizajn koncept i faqes kryesore në ekran desktopi",
+    "mockMobile": "{title}: dizajn koncept i faqes kryesore në telefon",
+    "industry": "Industria",
+    "type": "Lloji",
+    "location": "Vendndodhja",
+    "next": "Projekti tjetër",
+    "ctaTitle": "Doni një uebfaqe të tillë për biznesin tuaj?",
+    "ctaText": "Na tregoni për biznesin tuaj. Ju përgjigjemi personalisht, me një plan të qartë dhe një çmim fiks."
   },
   "footer": {
     "tagline": "Uebfaqe për biznese të vogla shërbimesh, të dizajnuara dhe ndërtuara nga Yllka Dedinca dhe Glauk Rraci.",
@@ -91,5 +140,148 @@
     "text": "Lidhja mund të jetë e vjetër, ose kjo faqe nuk është ndërtuar kurrë. Ja si të ktheheni.",
     "home": "Kthehuni në faqen kryesore",
     "contact": "Na kontaktoni"
+  },
+  "services": {
+    "kicker": "Shërbimet",
+    "title": "Çfarë bëjmë për biznesin tuaj.",
+    "text": "Gjithçka që i duhet një biznesi shërbimesh për t’u gjetur online dhe për t’i kthyer vizitorët në kërkesa.",
+    "includes": "Çfarë merrni",
+    "items": {
+      "design": {
+        "name": "Dizajn uebfaqesh",
+        "short": "E bërë për biznesin tuaj, jo shabllon",
+        "text": "Një dizajn i bërë për biznesin dhe klientët tuaj. E shihni dhe e miratoni çdo faqe para se ta ndërtojmë.",
+        "points": [
+          "Dizajne faqesh për telefon dhe desktop",
+          "Ngjyra dhe shkronja që i përshtaten markës suaj",
+          "Miratimi juaj para se të fillojë zhvillimi"
+        ]
+      },
+      "development": {
+        "name": "Zhvillim uebfaqesh",
+        "short": "E shpejtë, e sigurt dhe e qëndrueshme",
+        "text": "E ndërtojmë uebfaqen tuaj me teknologji moderne: hapet shpejt, punon në çdo pajisje dhe zgjerohet lehtë më vonë.",
+        "points": [
+          "Ngarkim i shpejtë në telefon",
+          "Formularë që mbërrijnë direkt në e-mailin tuaj",
+          "Kod i pastër dhe i dokumentuar për dorëzimin"
+        ]
+      },
+      "redesign": {
+        "name": "Ridizajn dhe optimizim",
+        "short": "Uebfaqja juaj, më e qartë dhe më e shpejtë",
+        "text": "Kujdesemi për atë që tashmë funksionon, si përmbajtja dhe renditja ekzistuese në Google, dhe rregullojmë atë që ju pengon: shpejtësinë, përdorimin në telefon dhe hapat e paqartë.",
+        "points": [
+          "Analizë e asaj që funksionon dhe e asaj që jo",
+          "Faqe më të shpejta dhe thirrje më të qarta për veprim",
+          "Ridrejtime, që lidhjet ekzistuese të vazhdojnë të punojnë"
+        ]
+      },
+      "ecommerce": {
+        "name": "E-commerce",
+        "short": "Dyqane online për një gamë të fokusuar",
+        "text": "Një dyqan online për një gamë të fokusuar produktesh ose shërbimesh, me faqe të qarta produkti, arkë të thjeshtë dhe pagesë të sigurt.",
+        "points": [
+          "Faqe produktesh dhe kategorish",
+          "Arka dhe konfigurimi i ofruesit të pagesave",
+          "E-maile porosie për ju dhe për klientin"
+        ]
+      },
+      "booking": {
+        "name": "Rezervime online dhe sisteme kërkesash",
+        "short": "Kërkesa që vijnë ndërsa punoni",
+        "text": "Formularë rezervimi dhe kërkese që i dërgojnë kërkesat direkt në e-mailin ose kalendarin tuaj, që klientët t’ju gjejnë në çdo kohë.",
+        "points": [
+          "Formularë që i përshtaten mënyrës si punoni",
+          "E-maile konfirmimi",
+          "Lidhje me kalendarin ose mjetin tuaj të rezervimeve"
+        ]
+      },
+      "seo": {
+        "name": "SEO lokale dhe Google Business Profile",
+        "short": "Ju gjejnë klientët afër jush",
+        "text": "Që klientët lokalë t’ju gjejnë: SEO teknike e mirë, faqe të qarta për çdo shërbim dhe zonë, dhe një profil i plotë në Google Business Profile.",
+        "points": [
+          "SEO teknike dhe titujt e faqeve",
+          "Faqe për çdo shërbim dhe zonë",
+          "Konfigurimi i Google Business Profile"
+        ]
+      },
+      "uiux": {
+        "name": "Dizajn UI/UX",
+        "short": "Ekrane të qarta për aplikacione dhe portale",
+        "text": "Ekrane dhe rrjedha për aplikacione web, portale klientësh dhe mjete të brendshme, të dizajnuara rreth detyrave që njerëzit duhet të kryejnë.",
+        "points": [
+          "Rrjedha përdoruesish dhe wireframe",
+          "Prototipe të klikueshme",
+          "Një sistem dizajni për ekipin tuaj të zhvillimit"
+        ]
+      }
+    }
+  },
+  "packages": {
+    "kicker": "Paketat",
+    "title": "Çmime fillestare të qarta.",
+    "text": "Zgjidhni një pikënisje. Çmimi fiks përfundimtar konfirmohet pas një bisede të shkurtër.",
+    "from": "Nga",
+    "onRequest": "Sipas kërkesës",
+    "cta": "Filloni me {name}",
+    "ctaCustom": "Flisni me ne",
+    "fixedNote": "Çmim fiks, i konfirmuar pas një bisede të shkurtër.",
+    "everyIncludes": "Çdo paketë përfshin",
+    "todoPrice": "Çmimi do të konfirmohet",
+    "todoIncludes": "Për t’u konfirmuar: rishikime, dorëzim, 30 ditë mbështetje"
+  },
+  "process": {
+    "kicker": "Procesi",
+    "title": "Nga biseda e parë deri te publikimi.",
+    "text": "Gjashtë hapa të qartë. E dini gjithmonë çfarë ndodh më pas dhe çfarë na duhet nga ju.",
+    "duration": "Projekt tipik",
+    "todoDuration": "Kohëzgjatja do të konfirmohet",
+    "happens": "Çfarë ndodh",
+    "receive": "Çfarë merrni",
+    "need": "Çfarë na duhet nga ju",
+    "steps": {
+      "s1": {
+        "title": "Njohja",
+        "happens": "Një bisedë e shkurtër për biznesin tuaj, klientët dhe qëllimin e uebfaqes.",
+        "receive": "Një përmbledhje me shkrim dhe një ofertë me çmim fiks.",
+        "need": "Një bisedë e shkurtër dhe uebfaqja juaj aktuale, nëse keni."
+      },
+      "s2": {
+        "title": "Strategjia",
+        "happens": "Planifikojmë faqet, përmbajtjen dhe veprimin e vetëm ku duhet të çojë çdo faqe.",
+        "receive": "Një plan faqesh (sitemap) dhe një listë përmbajtjeje.",
+        "need": "Shërbimet, çmimet dhe tekstet ose fotot që keni tashmë."
+      },
+      "s3": {
+        "title": "Dizajni",
+        "happens": "Dizajnojmë faqet kryesore për telefon dhe desktop, me ngjyrat dhe stilin tuaj.",
+        "receive": "Dizajne për t’i parë, me kohë për komentet tuaja.",
+        "need": "Komentet dhe miratimin tuaj."
+      },
+      "s4": {
+        "title": "Zhvillimi",
+        "happens": "Ndërtojmë uebfaqen, lidhim formularët dhe rezervimet, dhe e testojmë në telefona dhe shfletues të vërtetë.",
+        "receive": "Një lidhje private për parapamje.",
+        "need": "Tekstet dhe fotot përfundimtare, dhe qasje në domenin tuaj."
+      },
+      "s5": {
+        "title": "Publikimi",
+        "happens": "E publikojmë uebfaqen, lidhim domenin dhe kontrollojmë shpejtësinë, formularët dhe bazat e SEO-së.",
+        "receive": "Uebfaqja juaj live dhe një dorëzim i shkurtër.",
+        "need": "Miratimin tuaj përfundimtar."
+      },
+      "s6": {
+        "title": "Mbështetja",
+        "happens": "Pas publikimit rregullojmë problemet dhe ndihmojmë me ndryshime të vogla.",
+        "receive": "Ndihmë pas publikimit, për periudhën e rënë dakord në paketën tuaj.",
+        "need": "Na tregoni kur diçka duhet të ndryshojë."
+      }
+    }
+  },
+  "soon": {
+    "title": "Rreth nesh, FAQ dhe kontakt",
+    "text": "Këto pjesë shtohen në fazën e ardhshme të ndërtimit."
   }
 }

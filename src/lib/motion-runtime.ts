@@ -38,6 +38,18 @@ export function ensureRuntime() {
     else lenis?.start();
   });
 
+  // Content above a trigger can change height without a window resize (a service row opens,
+  // a lazy image arrives). Re-measure trigger positions once the height has settled.
+  let lastHeight = document.body.scrollHeight;
+  let timer = 0;
+  new ResizeObserver(() => {
+    const h = document.body.scrollHeight;
+    if (h === lastHeight) return;
+    lastHeight = h;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+  }).observe(document.body);
+
   // If the visitor turns on "reduce motion" while the page is open, reload into the static version.
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   reduce.addEventListener("change", () => {

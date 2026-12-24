@@ -51,4 +51,10 @@
   --stagger-stagger: var(--duration-stagger);
   --stagger-blur: var(--blur-medium);
   --stagger-ease: var(--ease-smooth-out);
+  /* 21 · accordion expand (service rows) */
+  --acc-expand: var(--duration-fast);
+  --acc-collapse: var(--duration-fast);
+  --acc-chevron: var(--duration-fast);
+  --acc-blur: var(--blur-small);
+  --acc-ease: var(--ease-smooth-out);
 }

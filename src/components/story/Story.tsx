@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Scene, SCENE_KEYS, type SceneStrings } from "./Scene";
+import { StoryStills } from "./StoryStills";
 import { StoryMotion } from "./StoryMotion";
 
 const STEPS = ["s1", "s2", "s3", "s4", "s5", "s6"] as const;
@@ -75,23 +76,23 @@ export async function Story() {
 
       {/* Reduced motion / no JavaScript: the same six steps as static stills. */}
       <section className="story-stills" aria-label={t("story.label")}>
-        <ol>
-          {STEPS.map((k, i) => {
-            const s = step(k);
-            return (
-              <li key={k} className="still">
-                <div>
-                  <p className="still-label">0{i + 1} / 06</p>
-                  <h2>{s.title}</h2>
-                  <p>{s.text}</p>
-                </div>
-                <div className="still-stage">
-                  <Scene s={scene} state={i + 1} />
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        <StoryStills scene={scene} steps={STEPS.map((k) => step(k))} />
+        <noscript>
+          <ol>
+            {STEPS.map((k, i) => {
+              const s = step(k);
+              return (
+                <li key={k} className="still still-text">
+                  <div>
+                    <p className="still-label">0{i + 1} / 06</p>
+                    <h2>{s.title}</h2>
+                    <p>{s.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </noscript>
       </section>
     </>
   );

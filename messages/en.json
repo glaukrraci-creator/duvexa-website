@@ -23,7 +23,11 @@
     "contact": "Contact",
     "cta": "Start a project"
   },
-  "languages": { "en": "English", "de": "Deutsch", "sq": "Shqip" },
+  "languages": {
+    "en": "English",
+    "de": "Deutsch",
+    "sq": "Shqip"
+  },
   "hero": {
     "caption": "It starts with your business.",
     "title": "Websites that bring your business new <em>enquiries</em>.",
@@ -35,12 +39,30 @@
   "story": {
     "label": "How a DUVEXA website comes together",
     "steps": {
-      "s1": { "title": "It starts with your business.", "text": "Your services, your customers and what makes you the right choice. That is where every website we build begins." },
-      "s2": { "title": "Built around what you offer.", "text": "First the structure: your services, your prices, and the one thing a visitor should do next." },
-      "s3": { "title": "Designed to feel like you.", "text": "Colours, type and images chosen for your business, not taken from a template." },
-      "s4": { "title": "Made to turn visitors into clients.", "text": "Clear buttons, a simple enquiry or booking form, and navigation that stays out of the way." },
-      "s5": { "title": "Perfect on every screen.", "text": "Most of your visitors arrive on a phone, so every page is designed for it first." },
-      "s6": { "title": "Live. And working for you.", "text": "Online, fast and easy to find. Ready for the next enquiry." }
+      "s1": {
+        "title": "It starts with your business.",
+        "text": "Your services, your customers and what makes you the right choice. That is where every website we build begins."
+      },
+      "s2": {
+        "title": "Built around what you offer.",
+        "text": "First the structure: your services, your prices, and the one thing a visitor should do next."
+      },
+      "s3": {
+        "title": "Designed to feel like you.",
+        "text": "Colours, type and images chosen for your business, not taken from a template."
+      },
+      "s4": {
+        "title": "Made to turn visitors into clients.",
+        "text": "Clear buttons, a simple enquiry or booking form, and navigation that stays out of the way."
+      },
+      "s5": {
+        "title": "Perfect on every screen.",
+        "text": "Most of your visitors arrive on a phone, so every page is designed for it first."
+      },
+      "s6": {
+        "title": "Live. And working for you.",
+        "text": "Online, fast and easy to find. Ready for the next enquiry."
+      }
     },
     "scene": {
       "emptyUrl": "your-business.ch",
@@ -73,8 +95,35 @@
     }
   },
   "work": {
+    "kicker": "Work",
     "title": "Selected work",
-    "placeholder": "Projects are added in the next build phase."
+    "text": "A live demo we built for a dental laboratory, and concept projects for the industries we work with. Concepts are always marked as concepts.",
+    "labels": {
+      "concept": "Concept project",
+      "demo": "Live demo",
+      "client": "Client project"
+    },
+    "view": "View project",
+    "back": "All work",
+    "starting": "The starting point",
+    "approach": "Our approach",
+    "features": "Features",
+    "featuresConcept": "What the concept shows",
+    "technologies": "Technologies",
+    "technologiesConcept": "How we would build it",
+    "conceptNote": "This is a concept project: a fictional business, designed to show how we would approach this industry. There is no real client and there are no results to report.",
+    "live": "Open the live demo",
+    "screens": "Key screens",
+    "desktop": "Desktop",
+    "mobile": "Phone",
+    "mockDesktop": "{title}: concept design of the home page on a desktop screen",
+    "mockMobile": "{title}: concept design of the home page on a phone",
+    "industry": "Industry",
+    "type": "Type",
+    "location": "Location",
+    "next": "Next project",
+    "ctaTitle": "Want a website like this for your business?",
+    "ctaText": "Tell us about your business. We reply personally, with a clear plan and a fixed price."
   },
   "footer": {
     "tagline": "Websites for small service businesses, designed and built by Yllka Dedinca and Glauk Rraci.",
@@ -91,5 +140,148 @@
     "text": "The link may be out of date, or this page was never built. Let’s get you back on track.",
     "home": "Back to the homepage",
     "contact": "Contact us"
+  },
+  "services": {
+    "kicker": "Services",
+    "title": "What we do for your business.",
+    "text": "Everything a service business needs to be found online and to turn visitors into enquiries.",
+    "includes": "What you get",
+    "items": {
+      "design": {
+        "name": "Website design",
+        "short": "Made for your business, not a template",
+        "text": "A design made for your business and your customers. You see and approve every page before we build it.",
+        "points": [
+          "Page designs for phone and desktop",
+          "Colours and type that fit your brand",
+          "Your approval before development starts"
+        ]
+      },
+      "development": {
+        "name": "Website development",
+        "short": "Fast, secure and built to last",
+        "text": "We build your site with modern technology, so it loads fast, works on every device and is easy to extend later.",
+        "points": [
+          "Fast loading on phones",
+          "Forms that arrive in your inbox",
+          "Clean, documented code for the handover"
+        ]
+      },
+      "redesign": {
+        "name": "Redesign & optimisation",
+        "short": "Your current site, clearer and faster",
+        "text": "We take care of what already works, such as your content and your existing Google ranking, and fix what holds you back: speed, use on phones and unclear next steps.",
+        "points": [
+          "A review of what works and what does not",
+          "Faster pages and clearer calls to action",
+          "Redirects so existing links keep working"
+        ]
+      },
+      "ecommerce": {
+        "name": "E-commerce",
+        "short": "Online shops for a focused range",
+        "text": "An online shop for a focused range of products or services, with clear product pages, a simple checkout and secure payment.",
+        "points": [
+          "Product and category pages",
+          "Checkout and payment provider setup",
+          "Order e-mails to you and your customer"
+        ]
+      },
+      "booking": {
+        "name": "Online booking & enquiry systems",
+        "short": "Requests that arrive while you work",
+        "text": "Booking and enquiry forms that send requests straight to your inbox or calendar, so clients can reach you at any time.",
+        "points": [
+          "Forms that fit the way you work",
+          "Confirmation e-mails",
+          "Connection to your calendar or booking tool"
+        ]
+      },
+      "seo": {
+        "name": "Local SEO & Google Business Profile",
+        "short": "Be found by customers nearby",
+        "text": "Help local customers find you: solid technical SEO, clear pages for each service and area, and a complete Google Business Profile.",
+        "points": [
+          "Technical SEO and page titles",
+          "Pages for each service and area",
+          "Google Business Profile setup"
+        ]
+      },
+      "uiux": {
+        "name": "UI/UX design",
+        "short": "Clear screens for web apps and portals",
+        "text": "Screens and flows for web apps, customer portals and internal tools, designed around the tasks people actually need to do.",
+        "points": [
+          "User flows and wireframes",
+          "Clickable prototypes",
+          "A design system for your development team"
+        ]
+      }
+    }
+  },
+  "packages": {
+    "kicker": "Packages",
+    "title": "Clear starting prices.",
+    "text": "Pick a starting point. The final fixed price is confirmed after a short call.",
+    "from": "From",
+    "onRequest": "On request",
+    "cta": "Start with {name}",
+    "ctaCustom": "Talk to us",
+    "fixedNote": "Fixed price, confirmed after a short call.",
+    "everyIncludes": "Every package includes",
+    "todoPrice": "Price to confirm",
+    "todoIncludes": "To confirm: revisions, handover, 30 days of support"
+  },
+  "process": {
+    "kicker": "Process",
+    "title": "From first call to launch.",
+    "text": "Six clear steps. You always know what happens next and what we need from you.",
+    "duration": "Typical project",
+    "todoDuration": "Duration to confirm",
+    "happens": "What happens",
+    "receive": "You receive",
+    "need": "We need from you",
+    "steps": {
+      "s1": {
+        "title": "Discovery",
+        "happens": "A short call about your business, your customers and what the website should achieve.",
+        "receive": "A written summary and a fixed-price quote.",
+        "need": "A short call, and your current website if you have one."
+      },
+      "s2": {
+        "title": "Strategy",
+        "happens": "We plan the pages, the content and the one action each page should lead to.",
+        "receive": "A page plan (sitemap) and a content list.",
+        "need": "Your services, prices and any texts or photos you already have."
+      },
+      "s3": {
+        "title": "Design",
+        "happens": "We design the key pages for phone and desktop, in your colours and style.",
+        "receive": "Designs to review, with time for your feedback.",
+        "need": "Your feedback and your approval."
+      },
+      "s4": {
+        "title": "Development",
+        "happens": "We build the site, connect forms and bookings, and test it on real phones and browsers.",
+        "receive": "A private preview link.",
+        "need": "Final texts and photos, and access to your domain."
+      },
+      "s5": {
+        "title": "Launch",
+        "happens": "We publish the site, connect your domain and check speed, forms and search basics.",
+        "receive": "Your live website and a short handover.",
+        "need": "Your final OK."
+      },
+      "s6": {
+        "title": "Support",
+        "happens": "After launch we fix issues and help with small changes.",
+        "receive": "Help after launch, for the period agreed in your package.",
+        "need": "Tell us when something should change."
+      }
+    }
+  },
+  "soon": {
+    "title": "About, FAQ and contact",
+    "text": "These sections are added in the next build phase."
   }
 }

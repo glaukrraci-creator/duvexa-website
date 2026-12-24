@@ -23,7 +23,11 @@
     "contact": "Kontakt",
     "cta": "Projekt starten"
   },
-  "languages": { "en": "English", "de": "Deutsch", "sq": "Shqip" },
+  "languages": {
+    "en": "English",
+    "de": "Deutsch",
+    "sq": "Shqip"
+  },
   "hero": {
     "caption": "Alles beginnt mit Ihrem Unternehmen.",
     "title": "Websites, die Ihrem Unternehmen neue <em>Anfragen</em> bringen.",
@@ -35,12 +39,30 @@
   "story": {
     "label": "So entsteht eine Website von DUVEXA",
     "steps": {
-      "s1": { "title": "Alles beginnt mit Ihrem Unternehmen.", "text": "Ihre Leistungen, Ihre Kundschaft und das, was Sie auszeichnet: Dort beginnt jede Website, die wir bauen." },
-      "s2": { "title": "Aufgebaut auf Ihrem Angebot.", "text": "Zuerst die Struktur: Ihre Leistungen, Ihre Preise und der nächste Schritt für Ihre Besucher." },
-      "s3": { "title": "Gestaltet, damit es zu Ihnen passt.", "text": "Farben, Schrift und Bilder, ausgewählt für Ihr Unternehmen statt aus einer Vorlage." },
-      "s4": { "title": "Damit aus Besuchern Kunden werden.", "text": "Klare Buttons, ein einfaches Anfrage- oder Buchungsformular und eine Navigation, die nicht im Weg steht." },
-      "s5": { "title": "Perfekt auf jedem Bildschirm.", "text": "Die meisten Besucher kommen über das Smartphone. Darum gestalten wir jede Seite zuerst dafür." },
-      "s6": { "title": "Live. Und es arbeitet für Sie.", "text": "Online, schnell und gut auffindbar. Bereit für die nächste Anfrage." }
+      "s1": {
+        "title": "Alles beginnt mit Ihrem Unternehmen.",
+        "text": "Ihre Leistungen, Ihre Kundschaft und das, was Sie auszeichnet: Dort beginnt jede Website, die wir bauen."
+      },
+      "s2": {
+        "title": "Aufgebaut auf Ihrem Angebot.",
+        "text": "Zuerst die Struktur: Ihre Leistungen, Ihre Preise und der nächste Schritt für Ihre Besucher."
+      },
+      "s3": {
+        "title": "Gestaltet, damit es zu Ihnen passt.",
+        "text": "Farben, Schrift und Bilder, ausgewählt für Ihr Unternehmen statt aus einer Vorlage."
+      },
+      "s4": {
+        "title": "Damit aus Besuchern Kunden werden.",
+        "text": "Klare Buttons, ein einfaches Anfrage- oder Buchungsformular und eine Navigation, die nicht im Weg steht."
+      },
+      "s5": {
+        "title": "Perfekt auf jedem Bildschirm.",
+        "text": "Die meisten Besucher kommen über das Smartphone. Darum gestalten wir jede Seite zuerst dafür."
+      },
+      "s6": {
+        "title": "Live. Und es arbeitet für Sie.",
+        "text": "Online, schnell und gut auffindbar. Bereit für die nächste Anfrage."
+      }
     },
     "scene": {
       "emptyUrl": "ihr-unternehmen.ch",
@@ -73,8 +95,35 @@
     }
   },
   "work": {
+    "kicker": "Arbeiten",
     "title": "Ausgewählte Arbeiten",
-    "placeholder": "Die Projekte folgen in der nächsten Bauphase."
+    "text": "Eine Live-Demo, die wir für ein Dentallabor gebaut haben, und Konzeptprojekte für die Branchen, für die wir arbeiten. Konzepte sind immer als Konzepte gekennzeichnet.",
+    "labels": {
+      "concept": "Konzeptprojekt",
+      "demo": "Live-Demo",
+      "client": "Kundenprojekt"
+    },
+    "view": "Projekt ansehen",
+    "back": "Alle Arbeiten",
+    "starting": "Die Ausgangslage",
+    "approach": "Unser Ansatz",
+    "features": "Funktionen",
+    "featuresConcept": "Was das Konzept zeigt",
+    "technologies": "Technologien",
+    "technologiesConcept": "So würden wir es bauen",
+    "conceptNote": "Dies ist ein Konzeptprojekt: ein fiktives Unternehmen, gestaltet, um zu zeigen, wie wir diese Branche angehen würden. Es gibt keinen echten Kunden und keine Ergebnisse zu berichten.",
+    "live": "Live-Demo öffnen",
+    "screens": "Wichtige Ansichten",
+    "desktop": "Desktop",
+    "mobile": "Handy",
+    "mockDesktop": "{title}: Konzeptdesign der Startseite auf einem Desktop-Bildschirm",
+    "mockMobile": "{title}: Konzeptdesign der Startseite auf dem Handy",
+    "industry": "Branche",
+    "type": "Art",
+    "location": "Ort",
+    "next": "Nächstes Projekt",
+    "ctaTitle": "Sie möchten so eine Website für Ihr Unternehmen?",
+    "ctaText": "Erzählen Sie uns von Ihrem Unternehmen. Wir antworten persönlich, mit einem klaren Plan und einem Fixpreis."
   },
   "footer": {
     "tagline": "Websites für kleine Dienstleistungsunternehmen, gestaltet und entwickelt von Yllka Dedinca und Glauk Rraci.",
@@ -91,5 +140,148 @@
     "text": "Vielleicht ist der Link veraltet, oder die Seite wurde nie gebaut. Hier geht es zurück.",
     "home": "Zur Startseite",
     "contact": "Kontakt aufnehmen"
+  },
+  "services": {
+    "kicker": "Leistungen",
+    "title": "Was wir für Ihr Unternehmen tun.",
+    "text": "Alles, was ein Dienstleistungsbetrieb braucht, um online gefunden zu werden und aus Besuchern Anfragen zu machen.",
+    "includes": "Das erhalten Sie",
+    "items": {
+      "design": {
+        "name": "Webdesign",
+        "short": "Für Ihr Unternehmen gemacht, keine Vorlage",
+        "text": "Ein Design, das zu Ihrem Unternehmen und Ihrer Kundschaft passt. Sie sehen und genehmigen jede Seite, bevor wir sie bauen.",
+        "points": [
+          "Seitendesigns für Handy und Desktop",
+          "Farben und Schriften passend zu Ihrer Marke",
+          "Ihre Freigabe, bevor die Entwicklung beginnt"
+        ]
+      },
+      "development": {
+        "name": "Webentwicklung",
+        "short": "Schnell, sicher und langlebig",
+        "text": "Wir bauen Ihre Website mit moderner Technologie: Sie lädt schnell, funktioniert auf jedem Gerät und lässt sich später leicht erweitern.",
+        "points": [
+          "Schnelle Ladezeiten auf dem Handy",
+          "Formulare, die direkt in Ihrem Postfach ankommen",
+          "Sauberer, dokumentierter Code für die Übergabe"
+        ]
+      },
+      "redesign": {
+        "name": "Redesign & Optimierung",
+        "short": "Ihre Website, klarer und schneller",
+        "text": "Wir achten auf das, was bereits funktioniert, etwa Ihre Inhalte und Ihr bestehendes Google-Ranking, und beheben, was Sie bremst: Ladezeit, Bedienung auf dem Handy und unklare nächste Schritte.",
+        "points": [
+          "Analyse, was funktioniert und was nicht",
+          "Schnellere Seiten und klarere Handlungsaufforderungen",
+          "Weiterleitungen, damit bestehende Links weiter funktionieren"
+        ]
+      },
+      "ecommerce": {
+        "name": "E-Commerce",
+        "short": "Online-Shops für ein klares Sortiment",
+        "text": "Ein Online-Shop für ein überschaubares Sortiment an Produkten oder Leistungen, mit klaren Produktseiten, einfachem Checkout und sicherer Zahlung.",
+        "points": [
+          "Produkt- und Kategorieseiten",
+          "Checkout und Einrichtung des Zahlungsanbieters",
+          "Bestell-E-Mails an Sie und Ihre Kundschaft"
+        ]
+      },
+      "booking": {
+        "name": "Online-Buchung & Anfragesysteme",
+        "short": "Anfragen, die eintreffen, während Sie arbeiten",
+        "text": "Buchungs- und Anfrageformulare, die Anfragen direkt in Ihr Postfach oder Ihren Kalender senden, damit Ihre Kundschaft Sie jederzeit erreicht.",
+        "points": [
+          "Formulare, die zu Ihrem Ablauf passen",
+          "Bestätigungs-E-Mails",
+          "Anbindung an Ihren Kalender oder Ihr Buchungstool"
+        ]
+      },
+      "seo": {
+        "name": "Lokales SEO & Google-Unternehmensprofil",
+        "short": "Von Kundschaft in der Nähe gefunden werden",
+        "text": "Damit lokale Kundschaft Sie findet: solides technisches SEO, klare Seiten für jede Leistung und Region und ein vollständiges Google-Unternehmensprofil.",
+        "points": [
+          "Technisches SEO und Seitentitel",
+          "Seiten für jede Leistung und Region",
+          "Einrichtung des Google-Unternehmensprofils"
+        ]
+      },
+      "uiux": {
+        "name": "UI/UX-Design",
+        "short": "Klare Oberflächen für Web-Apps und Portale",
+        "text": "Oberflächen und Abläufe für Web-Apps, Kundenportale und interne Tools, gestaltet rund um die Aufgaben, die Menschen wirklich erledigen müssen.",
+        "points": [
+          "Nutzerflüsse und Wireframes",
+          "Klickbare Prototypen",
+          "Ein Designsystem für Ihr Entwicklungsteam"
+        ]
+      }
+    }
+  },
+  "packages": {
+    "kicker": "Pakete",
+    "title": "Klare Einstiegspreise.",
+    "text": "Wählen Sie einen Ausgangspunkt. Der verbindliche Fixpreis wird nach einem kurzen Gespräch bestätigt.",
+    "from": "Ab",
+    "onRequest": "Auf Anfrage",
+    "cta": "Mit {name} starten",
+    "ctaCustom": "Sprechen Sie mit uns",
+    "fixedNote": "Fixpreis, bestätigt nach einem kurzen Gespräch.",
+    "everyIncludes": "In jedem Paket enthalten",
+    "todoPrice": "Preis folgt",
+    "todoIncludes": "Noch offen: Korrekturrunden, Übergabe, 30 Tage Support"
+  },
+  "process": {
+    "kicker": "Ablauf",
+    "title": "Vom ersten Gespräch bis zum Launch.",
+    "text": "Sechs klare Schritte. Sie wissen immer, was als Nächstes passiert und was wir von Ihnen brauchen.",
+    "duration": "Typische Projektdauer",
+    "todoDuration": "Dauer folgt",
+    "happens": "Was passiert",
+    "receive": "Sie erhalten",
+    "need": "Wir brauchen von Ihnen",
+    "steps": {
+      "s1": {
+        "title": "Kennenlernen",
+        "happens": "Ein kurzes Gespräch über Ihr Unternehmen, Ihre Kundschaft und das Ziel der Website.",
+        "receive": "Eine schriftliche Zusammenfassung und eine Fixpreis-Offerte.",
+        "need": "Ein kurzes Gespräch und, falls vorhanden, Ihre aktuelle Website."
+      },
+      "s2": {
+        "title": "Strategie",
+        "happens": "Wir planen die Seiten, die Inhalte und die eine Handlung, zu der jede Seite führen soll.",
+        "receive": "Einen Seitenplan (Sitemap) und eine Inhaltsliste.",
+        "need": "Ihre Leistungen, Preise und vorhandene Texte oder Fotos."
+      },
+      "s3": {
+        "title": "Design",
+        "happens": "Wir gestalten die wichtigsten Seiten für Handy und Desktop, in Ihren Farben und Ihrem Stil.",
+        "receive": "Designs zur Durchsicht, mit Zeit für Ihr Feedback.",
+        "need": "Ihr Feedback und Ihre Freigabe."
+      },
+      "s4": {
+        "title": "Entwicklung",
+        "happens": "Wir bauen die Website, verbinden Formulare und Buchungen und testen sie auf echten Handys und Browsern.",
+        "receive": "Einen privaten Vorschau-Link.",
+        "need": "Finale Texte und Fotos sowie Zugang zu Ihrer Domain."
+      },
+      "s5": {
+        "title": "Launch",
+        "happens": "Wir schalten die Website live, verbinden Ihre Domain und prüfen Ladezeit, Formulare und SEO-Grundlagen.",
+        "receive": "Ihre fertige Website und eine kurze Übergabe.",
+        "need": "Ihr finales OK."
+      },
+      "s6": {
+        "title": "Betreuung",
+        "happens": "Nach dem Launch beheben wir Fehler und helfen bei kleinen Änderungen.",
+        "receive": "Hilfe nach dem Launch, für die in Ihrem Paket vereinbarte Zeit.",
+        "need": "Sagen Sie uns, wenn sich etwas ändern soll."
+      }
+    }
+  },
+  "soon": {
+    "title": "Über uns, FAQ und Kontakt",
+    "text": "Diese Bereiche folgen in der nächsten Bauphase."
   }
 }

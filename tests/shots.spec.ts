@@ -2,7 +2,7 @@ import { test } from "@playwright/test";
 import { storyAt, storyReady } from "./helpers";
 
 /** Visual record for the phase report: every story step, 3 viewports, EN + DE (+ SQ hero). Run: npm run shots */
-const PHASE = process.env.PHASE ?? "2";
+const PHASE = process.env.PHASE ?? "3";
 const DIR = `docs/screenshots/phase-${PHASE}`;
 const VIEWPORTS = [
   { name: "390", width: 390, height: 844 },
@@ -53,4 +53,49 @@ for (const vp of VIEWPORTS) {
     await page.screenshot({ path: `${DIR}/en-${vp.name}-reduced-motion.png`, fullPage: true });
     await ctx.close();
   });
+}
+
+/* Phase 3: home sections and project pages. Run: npx playwright test --project=shots --grep "sections|project" */
+const SECTIONS = ["work", "services", "packages", "process"];
+
+/** Tall captures render beyond the viewport: hide fixed UI (nav, off-screen skip link) and load every lazy image first. */
+async function prepareTallCapture(page: import("@playwright/test").Page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+    await Promise.all([...document.images].map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))));
+  });
+  await page.addStyleTag({ content: ".nav, .skip-link { visibility: hidden !important; } /* element captures taller than the viewport: render skipped sections */ #work, #services, #packages, #process { content-visibility: visible !important; }" });
+}
+for (const vp of VIEWPORTS) {
+  for (const locale of ["en", "de", "sq"]) {
+    if (locale === "sq" && vp.name !== "390") continue;
+    test(`sections ${locale} ${vp.name}`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.goto(`/${locale}`);
+      await storyReady(page);
+      await page.locator("#services .svc-head").first().click();
+      await prepareTallCapture(page);
+      for (const id of SECTIONS) {
+        const el = page.locator(`#${id}`);
+        await el.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(900);
+        await page.mouse.move(-10, -10);
+        await el.screenshot({ path: `${DIR}/${locale}-${vp.name}-${id}.png` });
+      }
+    });
+
+    for (const slug of locale === "sq" ? ["octadent"] : ["octadent", "garage-talgrund", "flussberg-haustechnik", "zahnpraxis-weidblick"]) {
+      test(`project ${locale} ${vp.name} ${slug}`, async ({ page }) => {
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+        await page.goto(`/${locale}/work/${slug}`);
+        await page.evaluate(() => window.dispatchEvent(new Event("pointerdown")));
+        await page.waitForTimeout(800);
+        await page.screenshot({ path: `${DIR}/${locale}-${vp.name}-project-${slug}-top.png` });
+        // Scroll through so every window has settled and loaded, then record the whole page.
+        await prepareTallCapture(page);
+        await page.waitForTimeout(900);
+        await page.screenshot({ path: `${DIR}/${locale}-${vp.name}-project-${slug}-full.png`, fullPage: true });
+      });
+    }
+  }
 }

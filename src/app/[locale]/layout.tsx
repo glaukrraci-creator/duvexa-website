@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Cursor } from "@/components/layout/Cursor";
@@ -13,7 +13,7 @@ import { instrument, inter } from "@/lib/fonts";
 import { OG_LOCALE } from "@/lib/metadata";
 
 // Runs before first paint: motion is enabled only with JS, no reduced-motion preference, and enough height.
-const MOTION_SCRIPT = `try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerHeight>=480)d.classList.add('motion-ok')}catch(e){}`;
+const MOTION_SCRIPT = `try{var d=document.documentElement;d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerHeight>=480)d.classList.add('motion-ok')}catch(e){}`;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -44,6 +44,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("a11y");
+  // Client components (Nav, LanguageSwitcher) only use these namespaces; everything else stays on the server.
+  const all = await getMessages();
+  const clientMessages = { a11y: all.a11y, nav: all.nav, languages: all.languages };
 
   return (
     <html lang={locale} className={`${inter.variable} ${instrument.variable}`} suppressHydrationWarning>
@@ -51,7 +54,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
       </head>
       <body>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           <a href="#main" className="skip-link">{t("skipToContent")}</a>
           <Nav />
           <main id="main" tabIndex={-1}>{children}</main>

@@ -17,10 +17,13 @@ Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item 
 - [ ] Should "based in Kosovo, working remotely" appear on the site, and where (About, Imprint, footer)?
 
 ## Offer and prices (brief §5C, §5E, §5G)
-- [ ] Starter: scope + starting price in **CHF and EUR**
-- [ ] Business: scope + starting price in **CHF and EUR**
-- [ ] What every package includes (revisions? handover? 30 days of support?)
-- [ ] Typical project duration (e.g. 3–6 weeks). Positioning P2 depends on it.
+- [ ] Starter: scope + starting price in **CHF and EUR**. Site shows a dashed "Price to follow" placeholder. Draft scope from the brief: up to 5 pages, mobile-first, contact form, basic SEO.
+- [ ] Business: scope + starting price in **CHF and EUR**. Placeholder shown. Draft scope: up to 10 pages, several languages, booking or enquiry flow, local SEO.
+- [ ] Custom: confirm the draft scope ("scope defined together; e-commerce, portals or web apps; written scope and fixed-price quote"), price "on request"
+- [ ] What every package includes (revisions? handover? 30 days of support?). Placeholder shown under the packages.
+- [ ] Typical project duration (e.g. 3–6 weeks). Positioning P2 depends on it. Placeholder shown in the Process section.
+- [ ] Support period after launch (Process step 6 says "for the time agreed in your package")
+- [ ] Review the six process steps (what happens / what you receive / what we need) and the seven service texts
 - [ ] Expected reply time (e.g. within one working day)
 - [ ] Payment terms (e.g. 50% upfront, 50% at launch)
 - [ ] Hosting and maintenance: do you offer it, at what price, or does the client host it themselves?
@@ -35,13 +38,22 @@ Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item 
 ## Work (brief §5D)
 - [ ] **OctaDent:** the demo shows what appear to be the real lab's phone, e-mail, address and Instagram. May we show screenshots of it and name "OctaDent" on our site? Does the lab know about the demo? If not, we suggest anonymising the contact details in our screenshots.
 - [ ] HR management web app: deployed URL, or confirm removal
-- [ ] Confirm the new concept projects (Phase 3 proposes 2–3 fictional brands after a name check)
+- [ ] **OctaDent screenshots (Phase 3):** we use three read-only screenshots of the demo's home and digital-workflow pages, cropped so no phone, e-mail, address or Instagram is visible. Please confirm this is fine.
+- [ ] OctaDent technologies: the page lists Next.js, React, Three.js (WebGL) and Tailwind CSS (seen in the demo's own code). Was TypeScript used? Anything else to add?
+- [ ] OctaDent is described as "a demo we built on our own initiative; not commissioned; the lab's official website is not our work". Please confirm the wording.
+- [ ] Confirm the three concept projects (all fictional, all labelled "Concept project" in every language, name-checked on the web on 2026-12-23):
+  - Zahnpraxis Weidblick (dental practice), `zahnpraxis-weidblick.ch`
+  - Flussberg Haustechnik (plumbing & heating), `flussberg-haustechnik.ch`
+  - Garage Talgrund (car garage), `garage-talgrund.ch`
+  Rejected names: "Linthmatt" (too close to an existing dental practice), "Kalkbach" (close to a place name). The `.ch` domains appear only inside the drawn mockups; they are not links.
+- [ ] HR app: still no URL, so it is **not** shown on the site. Send the URL or confirm removal.
 - [ ] "Praxis Muster" (a fictional Swiss placeholder business) is used inside the story's illustrated website. Is that acceptable, or do you prefer another fictional name?
 
 ## Placeholders live on the site after Phase 2
 - [ ] E-mail is hidden everywhere until you give us one. Contact currently shows WhatsApp only (+383 44 112 011, from the brief).
 - [ ] "Imprint", "Privacy" and "Free website review" links lead to the 404 page until Phase 4 builds those pages.
-- [ ] The section below the story is a placeholder; Phase 3 replaces it with Work, Services, Process, About and Contact.
+- [x] Work, Services, Packages and Process are built (Phase 3). About and Contact are a short "coming in the next phase" placeholder until Phase 4.
+- [ ] Project pages link "Free website review" (/review) and "Start a project" (/#contact); both are completed in Phase 4.
 - [ ] Logo: the nav and footer use the Instrument Serif wordmark generated in Phase 2. Replace it if you have a logo file.
 
 ## Technical
@@ -53,4 +65,10 @@ Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item 
   - Phase 1 sketch, DE: "Kostenlose Website-Analyse" for "Free website review" (alternative: "Kostenloser Website-Check")
   - Phase 2, DE: "direkt mit dem Gründerteam" for "directly with the two founders" (gender-neutral; alternative: "direkt mit uns beiden")
   - Phase 2, DE: step 4 "Damit aus Besuchern Kunden werden." uses the generic masculine (alternative: "Damit aus Besuchen Anfragen werden.")
+  - Phase 3, DE: "Kundschaft" used for "customers/clients" (alternative: "Kundinnen und Kunden")
+  - Phase 3, DE: "Fixpreis-Offerte" (Swiss usage) for "fixed-price quote"
+  - Phase 3, SQ: all service, package, process and project texts need a native check
   - Phase 2, SQ: hero "Uebfaqe që i sjellin biznesit tuaj kërkesa të reja." and the whole story copy need a native check
+
+## Tools
+- [ ] The Composio web-search wallet is empty, so name checks used the built-in web search. Top up if you want Composio used: https://dashboard.composio.dev/~/org/connect/team/budget?add-funds=true&org_id=ok_3Vtm4dnTFgH8

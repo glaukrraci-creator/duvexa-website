@@ -172,3 +172,18 @@ URL `https://octadent-demo.vercel.app/sq`. What it really has:
 - **Lenis** smooths wheel input only (`syncTouch: false`): touch keeps native scrolling. It stops while the mobile menu is open.
 - **Motion-token deviation:** `--ease-out` and `--ease-in-out` use the emil-design-eng curves (stronger than transitions-dev's defaults), because emil-design-eng wins on conflicts. GSAP uses the same curves as CustomEases, checked by `tests/tokens.spec.ts`.
 - **Language links:** visible text "EN / DE / SQ", plus a screen-reader-only full name ("Deutsch"), so the accessible name contains the visible label (axe `label-content-name-mismatch`).
+
+---
+
+## 7. Phase 3 implementation decisions (2026-12-24)
+
+- **Section order and colour:** Story → Work (sand) → Services (matcha) → Packages (sand) → Process (matcha) → placeholder for About/Contact. Sand and matcha alternate by full-width section (arrangement 1, still provisional).
+- **One data file per kind:** every project text lives in `src/content/projects.ts` as `{ en, de, sq }`. Replacing a concept with a real client later means editing that file and adding screenshots; no component changes. Packages live in `src/content/packages.ts`; a `null` price renders a visible "Price to follow" placeholder.
+- **Honesty labels come from the data:** `type` (`concept` | `demo` | `client`) drives the label on the card and the project page, plus the concept note and wording ("Planned features", "Suggested technologies"). A test checks that each label appears in all three languages.
+- **Concept visuals are drawn in DOM/CSS, not images.** Three themes (paper, night, workshop) built from palette-derived colours only; sized with container query units so one markup serves desktop and phone frames. No stock photos, no AI images. OctaDent uses real screenshots of our own demo.
+- **Services accordion** follows transitions-dev recipe 21 (grid-template-rows 0fr → 1fr, chevron flip, blur on content). Closed panels are `inert` only after hydration, so without JavaScript every description stays readable.
+- **Section motion:** project visuals settle from a slight tilt to flat as they scroll in (scrubbed, GSAP); the Process rail fills and the 01/06 indicator follows the active step. Both use the same lazy-loaded motion runtime as the story and are off under reduced motion.
+- **Performance:**
+  - The six reduced-motion story stills (~740 elements) now render on the client only when they are actually shown; visitors without JavaScript get a text-only `<noscript>` version.
+  - The translation provider sends only the `a11y`, `nav` and `languages` namespaces to the browser.
+  - The four home sections use `content-visibility: auto` (`contain-intrinsic-size: auto 1600px`), which halves the first layout on mobile. Because skipped sections change height as they render (and service rows and images do too), the motion runtime watches the page height and calls `ScrollTrigger.refresh()` (debounced 200 ms). A test opens every service row and checks the Process indicator still matches the scroll position.
