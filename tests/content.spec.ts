@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { faqs } from "../src/content/faq";
+import { imprint, privacy } from "../src/content/legal";
 import { carePlan, packages } from "../src/content/packages";
 import { projects } from "../src/content/projects";
 
@@ -24,11 +26,14 @@ test("project and package texts exist in every language", () => {
     if (LOCALES.every((l) => l in rec)) return LOCALES.filter((l) => !String(rec[l] ?? "").trim()).map((l) => `${path}.${l}`);
     return Object.entries(rec).flatMap(([k, v]) => walk(v, `${path}.${k}`));
   };
-  expect([...walk(projects, "projects"), ...walk(packages, "packages"), ...walk(carePlan, "carePlan")]).toEqual([]);
+  expect([...walk(projects, "projects"), ...walk(packages, "packages"), ...walk(carePlan, "carePlan"),
+    // An FAQ answer may be empty only while its "todo" placeholder is shown.
+    ...walk(faqs.map((f) => (f.todo && !f.a.en ? { ...f, a: undefined } : f)), "faqs"),
+    ...walk(imprint, "imprint"), ...walk(privacy, "privacy")]).toEqual([]);
 });
 
 test("German copy uses ss, never ß", () => {
-  const de = readFileSync("messages/de.json", "utf8") + readFileSync("src/content/projects.ts", "utf8") + readFileSync("src/content/packages.ts", "utf8");
+  const de = readFileSync("messages/de.json", "utf8") + readFileSync("src/content/projects.ts", "utf8") + readFileSync("src/content/packages.ts", "utf8") + readFileSync("src/content/faq.ts", "utf8") + readFileSync("src/content/legal.ts", "utf8");
   expect(de.includes("ß")).toBe(false);
 });
 

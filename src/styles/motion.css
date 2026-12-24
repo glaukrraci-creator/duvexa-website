@@ -58,3 +58,21 @@
   --acc-blur: var(--blur-small);
   --acc-ease: var(--ease-smooth-out);
 }
+
+/* Error-state shake (transitions-dev 12) and button loading (40), on the shared tokens.
+   Deviation (emil-design-eng): field errors do not auto-revert; they stay until the field is fixed. */
+:root {
+  --shake-distance: var(--distance-small);
+  --shake-overshoot: var(--distance-micro);
+  --shake-dur-a: var(--duration-micro);
+  --shake-dur-b: 60ms; /* recipe value: the short recovery legs of the shake */
+  --shake-ease: var(--ease-smooth-out);
+  --revert-dur: var(--duration-fast);
+  --loading-btn-swap: var(--duration-fast);
+  --loading-btn-blur: var(--blur-small);
+  --loading-btn-scale-from: 0.6;
+  --loading-btn-spin: 700ms; /* spinner rotation period (linear) */
+  --loading-btn-delay: 300ms;
+  --loading-btn-min: 500ms;
+  --loading-btn-ease: var(--ease-in-out);
+}

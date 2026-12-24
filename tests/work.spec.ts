@@ -19,6 +19,9 @@ test.describe("work, services, process", () => {
     const live = page.getByRole("link", { name: /Open the live demo/ });
     await expect(live).toHaveAttribute("href", "https://octadent-demo.vercel.app/en");
     await expect(live).toHaveAttribute("target", "_blank");
+    // Canonical is checked on a fresh load (what search engines read). After a very early client-side
+    // click, Next.js can briefly keep the previous page's canonical in <head>; see docs/DECISIONS.md.
+    await page.goto("/en/work/octadent");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/en\/work\/octadent$/);
   });
 
@@ -103,7 +106,7 @@ test.describe("work, services, process", () => {
     await expect(page.locator("#packages .pk").first()).toContainText(/EUR\s?1['’]890/);
     await expect(page.locator("#packages .pk-care")).toContainText("Betreuungsplan");
     await expect(page.locator("#packages .pk")).toHaveCount(3);
-    await expect(page.getByText("Auf Anfrage")).toBeVisible();
+    await expect(page.locator("#packages").getByText("Auf Anfrage")).toBeVisible();
   });
 
   test("process lists six steps with what happens, what you receive, what we need", async ({ page }) => {

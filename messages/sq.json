@@ -284,8 +284,108 @@
       }
     }
   },
-  "soon": {
-    "title": "Rreth nesh, FAQ dhe kontakt",
-    "text": "Këto pjesë shtohen në fazën e ardhshme të ndërtimit."
+  "about": {
+    "kicker": "Rreth nesh",
+    "title": "Dy themelues. Çdo projekt, bashkë.",
+    "intro": "DUVEXA është një studio e re web e themeluar nga Yllka Dedinca dhe Glauk Rraci. Dizajnojmë dhe ndërtojmë uebfaqe për biznese të vogla shërbimesh, dhe të dy punojmë në çdo projekt: dizajn, zhvillim dhe komunikim me ju.",
+    "whyTitle": "Pse e filluam",
+    "whyTodo": "Historia jonë do të shtohet",
+    "howTitle": "Si punojmë",
+    "how": [
+      "Flisni drejtpërdrejt me të dy themeluesit, nga biseda e parë deri te lansimi.",
+      "Fushë pune dhe çmim fiks, të dakorduara me shkrim para se të fillojmë.",
+      "Uebfaqe të shpejta dhe të përshtatshme për telefon, me teknologji moderne.",
+      "Njoftime të shkurtra dhe të qarta, që ta dini gjithmonë hapin e radhës."
+    ],
+    "foundersTitle": "Themeluesit",
+    "role": "Co-founder",
+    "bioTodo": "Biografia e shkurtër do të shtohet",
+    "photoTodo": "Fotoja do të shtohet"
+  },
+  "faq": {
+    "kicker": "Pyetje",
+    "title": "Pyetje që na bëhen shpesh.",
+    "text": "Përgjigje të shkurtra për atë që pronarët e bizneseve pyesin zakonisht para se të fillojnë."
+  },
+  "contact": {
+    "kicker": "Kontakti",
+    "title": "Le të flasim për uebfaqen tuaj.",
+    "text": "Na tregoni për biznesin tuaj dhe çfarë ju duhet. Ju përgjigjemi personalisht, me një plan të qartë dhe një çmim fiks.",
+    "direct": "Ose na shkruani direkt",
+    "replyTime": "Koha e përgjigjes",
+    "replyTodo": "Koha e përgjigjes do të konfirmohet",
+    "booking": "Rezervoni një bisedë"
+  },
+  "form": {
+    "name": "Emri",
+    "email": "E-mail",
+    "company": "Firma",
+    "website": "Uebfaqja aktuale",
+    "service": "Çfarë ju duhet?",
+    "budget": "Buxheti",
+    "message": "Mesazhi juaj",
+    "optional": "opsionale",
+    "consent": "Pajtohem që DUVEXA t’i përdorë të dhënat e mia për t’iu përgjigjur kësaj kërkese, siç përshkruhet në <link>politikën e privatësisë</link>.",
+    "choose": "Ju lutem zgjidhni",
+    "notSure": "Ende nuk e di",
+    "budgets": {
+      "b1": "Nën 2000 CHF/EUR",
+      "b2": "2000–5000 CHF/EUR",
+      "b3": "5000–10 000 CHF/EUR",
+      "b4": "Mbi 10 000 CHF/EUR",
+      "b5": "Ende nuk e di"
+    },
+    "url": "Adresa e uebfaqes",
+    "honeypot": "Lëreni këtë fushë bosh",
+    "submitContact": "Dërgoni mesazhin",
+    "submitReview": "Kërkoni analizën falas",
+    "sending": "Po dërgohet",
+    "errors": {
+      "required": "Ju lutem plotësoni këtë fushë.",
+      "email": "Ju lutem shkruani një adresë e-maili të vlefshme, për shembull emri@firma.com.",
+      "url": "Ju lutem shkruani adresën e uebfaqes suaj, për shembull biznesijuaj.com.",
+      "message": "Ju lutem shkruani pak më shumë (të paktën 20 shkronja).",
+      "consent": "Ju lutem pajtohuni, që të mund t’ju përgjigjemi.",
+      "tooLong": "Kjo është shumë e gjatë.",
+      "summary": "Ju lutem kontrolloni fushat e shënuara."
+    },
+    "sentTitle": "Faleminderit. Mesazhi juaj është nisur.",
+    "sentText": "Ju përgjigjemi personalisht me e-mail.",
+    "reviewSentTitle": "Faleminderit. Kërkesa juaj është nisur.",
+    "reviewSentText": "E shikojmë vetë uebfaqen tuaj dhe ju dërgojmë analizën me e-mail.",
+    "fallbackTitle": "Formulari ynë ende nuk është i lidhur.",
+    "fallbackText": "Mesazhi juaj nuk është dërguar. Ju lutem na e dërgoni në WhatsApp; tekstin jua kemi përgatitur tashmë.",
+    "fallbackCta": "Dërgoni në WhatsApp",
+    "errorText": "Diçka shkoi keq dhe mesazhi juaj nuk u dërgua. Ju lutem provoni përsëri ose na shkruani në WhatsApp.",
+    "rateLimited": "Keni dërguar disa mesazhe në pak kohë. Ju lutem prisni disa minuta ose na shkruani në WhatsApp.",
+    "waGreeting": "Përshëndetje DUVEXA,",
+    "waReview": "Përshëndetje DUVEXA, dëshiroj një analizë falas të uebfaqes sime."
+  },
+  "review": {
+    "metaTitle": "Analizë falas e uebfaqes",
+    "metaDescription": "Na dërgoni adresën e uebfaqes suaj. Dy themeluesit e DUVEXA-s e shikojnë personalisht dhe ju dërgojnë falas një analizë të shkurtër e të sinqertë me e-mail.",
+    "kicker": "Analizë falas e uebfaqes",
+    "title": "Një vështrim falas dhe i sinqertë mbi uebfaqen tuaj.",
+    "lede": "Na dërgoni adresën e uebfaqes suaj. Ne, dy themeluesit, e shikojmë vetë dhe ju dërgojmë një analizë të shkurtër me e-mail.",
+    "whatTitle": "Çfarë merrni",
+    "points": [
+      "Si funksionon uebfaqja juaj në telefon",
+      "Sa shpejt ngarkohet",
+      "A e shohin vizitorët shpejt çfarë ofroni dhe si t’ju kontaktojnë",
+      "Bazat se si dukeni në Google",
+      "Sugjerime konkrete që mund t’i zbatoni, me ose pa ne"
+    ],
+    "free": "Falas dhe pa asnjë detyrim.",
+    "when": "Koha e dorëzimit",
+    "whenTodo": "Koha e dorëzimit do të konfirmohet",
+    "formTitle": "Kërkoni analizën"
+  },
+  "legal": {
+    "draft": "Draft",
+    "draftNote": "Kjo faqe është draft që ende po e shqyrtojmë. Nuk është këshillë ligjore.",
+    "imprintTitle": "Të dhënat ligjore",
+    "privacyTitle": "Politika e privatësisë",
+    "imprintDescription": "Të dhënat ligjore të DUVEXA-s: operatori dhe kontakti.",
+    "privacyDescription": "Si i trajton DUVEXA të dhënat personale në këtë uebfaqe dhe në formularë."
   }
 }

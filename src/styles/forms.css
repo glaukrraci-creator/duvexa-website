@@ -1,0 +1,178 @@
+/* ==================================================================
+   Forms (contact, review), About, FAQ, Contact, Review and legal pages.
+   No error hue exists in the palette: errors use a stronger espresso border,
+   an icon and the message text, so colour is never the only signal.
+   ================================================================== */
+
+/* ---------- transitions-dev 12: error-state shake (verbatim, tokens in motion.css) ---------- */
+.t-input {
+  transition: border-color 150ms ease-out;
+  will-change: transform;
+}
+.t-input.is-error {
+  transition: border-color var(--revert-dur, 280ms) ease-out;
+}
+.t-error-msg {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity    var(--revert-dur, 280ms) ease-out,
+    visibility 0s linear var(--revert-dur, 280ms);
+}
+.t-input-wrap.is-error .t-error-msg {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity    var(--revert-dur, 280ms) ease-out,
+    visibility 0s linear 0s;
+}
+.t-input.is-shaking {
+  animation: t-input-shake calc(
+      var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2
+    ) linear;
+}
+@keyframes t-input-shake {
+  0%      { transform: translateX(0);                                 animation-timing-function: var(--shake-ease); }
+  28.57%  { transform: translateX(var(--shake-distance));             animation-timing-function: var(--shake-ease); }
+  57.14%  { transform: translateX(calc(var(--shake-distance) * -1)); animation-timing-function: var(--shake-ease); }
+  78.57%  { transform: translateX(var(--shake-overshoot));            animation-timing-function: var(--shake-ease); }
+  100%    { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-input { animation: none !important; transform: none !important; }
+}
+
+/* ---------- transitions-dev 40: button loading (verbatim) ---------- */
+.t-loading-btn { position: relative; }
+.t-loading-btn-label,
+.t-loading-btn-icon {
+  transition:
+    opacity var(--loading-btn-swap) var(--loading-btn-ease),
+    scale var(--loading-btn-swap) var(--loading-btn-ease),
+    filter var(--loading-btn-swap) var(--loading-btn-ease);
+}
+.t-loading-btn-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  scale: var(--loading-btn-scale-from);
+  filter: blur(var(--loading-btn-blur));
+}
+.t-loading-btn[data-state="loading"] .t-loading-btn-label,
+.t-loading-btn[data-state="done"] .t-loading-btn-label {
+  opacity: 0;
+  scale: var(--loading-btn-scale-from);
+  filter: blur(var(--loading-btn-blur));
+}
+.t-loading-btn[data-state="loading"] .t-loading-btn-spin,
+.t-loading-btn[data-state="done"] .t-loading-btn-done {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+.t-loading-btn[aria-busy="true"] { cursor: progress; }
+.t-loading-btn-spin svg { animation: t-loading-btn-spin var(--loading-btn-spin) linear infinite; }
+@keyframes t-loading-btn-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .t-loading-btn-label,
+  .t-loading-btn-icon { scale: none !important; filter: none !important; }
+}
+
+/* ---------- form layout ---------- */
+.form { display: grid; gap: 1.5rem; }
+.form-grid { display: grid; gap: 1.1rem 1.25rem; }
+@media (min-width: 40rem) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .field-wide { grid-column: 1 / -1; } }
+.field { display: grid; gap: 0.4rem; align-content: start; }
+.field-label { font-size: 0.9375rem; font-weight: 600; }
+.field-optional { font-weight: 400; color: var(--color-olive-muted); }
+.field-control {
+  width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem;
+  font: inherit; font-size: 1rem; color: var(--color-espresso);
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-line-strong); border-radius: var(--radius-md);
+}
+textarea.field-control { min-height: 9rem; resize: vertical; line-height: 1.5; }
+select.field-control {
+  appearance: none; padding-right: 2.5rem; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6.5L8 10.5L12 6.5' stroke='%231C1F17' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.85rem center; background-size: 1rem;
+}
+@media (hover: hover) and (pointer: fine) { .field-control:hover { border-color: var(--color-olive-muted); } }
+.field-control:focus-visible { border-color: var(--color-forest); }
+.field-control.is-error { border-color: var(--color-espresso); border-width: 2.5px; padding: calc(0.7rem - 1px) calc(0.9rem - 1px); }
+.field-error { display: flex; gap: 0.45rem; font-size: 0.875rem; font-weight: 500; min-height: 0; }
+.t-input-wrap.is-error .field-error::before {
+  content: "!"; flex: none; display: grid; place-items: center; width: 1.15rem; height: 1.15rem; margin-top: 0.1rem;
+  border-radius: 50%; background: var(--color-espresso); color: var(--color-sand); font-size: 0.75rem; font-weight: 700;
+}
+.t-input-wrap:not(.is-error) .field-error { display: none; }
+
+.consent { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.9375rem; color: var(--color-olive-muted); }
+.consent input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; accent-color: var(--color-forest); cursor: pointer; }
+.consent label { cursor: pointer; }
+.consent a { color: var(--color-espresso); }
+.field-consent.is-error .consent { padding: 0.6rem 0.75rem; border-radius: var(--radius-md); box-shadow: inset 0 0 0 2.5px var(--color-espresso); }
+
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-submit { justify-self: start; }
+.form-submit:disabled { cursor: progress; }
+
+.form-result { display: grid; gap: 0.6rem; justify-items: start; padding: 1.5rem; border-radius: var(--radius-lg); background: var(--color-paper); box-shadow: inset 0 0 0 1px var(--color-line-strong); }
+.form-result:focus { outline: none; }
+.form-result:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+.form-result-title { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.1; }
+.form-result-warn { background: var(--color-sand); box-shadow: inset 0 0 0 1.5px var(--color-espresso); }
+.form-check { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-forest); color: var(--color-on-forest); }
+.form-check svg { width: 1.6rem; height: 1.6rem; }
+.form-result-ok { animation: form-in var(--duration-very-slow) var(--ease-smooth-out) both; }
+@keyframes form-in { from { opacity: 0; translate: 0 var(--distance-medium); filter: blur(var(--blur-medium)); } }
+@media (prefers-reduced-motion: reduce) { .form-result-ok { animation: none; } }
+
+/* ---------- About ---------- */
+.ab-grid { display: grid; gap: 2.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 2rem; border-top: 1px solid var(--color-line-strong); }
+@media (min-width: 64rem) { .ab-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 4rem; } }
+.ab-h { font-family: var(--font-display); font-weight: 400; font-size: 1.875rem; line-height: 1.1; margin-bottom: 1.1rem; }
+.ab-founders-title { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.ab-founders { list-style: none; display: grid; gap: 1.5rem; }
+@media (min-width: 48rem) { .ab-founders { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ab-founder { display: grid; grid-template-columns: minmax(6rem, 34%) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.ab-photo { aspect-ratio: 4 / 5; border-radius: var(--radius-lg); background: var(--color-matcha); display: grid; place-items: center; }
+.ab-photo span { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1; letter-spacing: 0.02em; }
+.ab-name { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.1; }
+.ab-role { color: var(--color-olive-muted); margin: 0.25rem 0 0.75rem; font-weight: 500; }
+.ab-bio + .ab-bio { margin-top: 0.4rem; }
+
+/* ---------- FAQ (reuses the services accordion) ---------- */
+.faq .svc-head { grid-template-columns: minmax(0, 1fr) auto; }
+@media (min-width: 64rem) { .faq .svc-head { grid-template-columns: minmax(0, 1fr) auto; } }
+.faq-answer { display: grid; gap: 0.75rem; max-width: 62ch; padding: 0 3rem 1.75rem 0; }
+
+/* ---------- Contact and review ---------- */
+.ct-grid, .rv-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+@media (min-width: 64rem) {
+  .ct-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .rv-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+}
+.ct-intro { display: grid; gap: 1rem; align-content: start; }
+.ct-direct { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.ct-label { font-weight: 600; }
+.ct-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; }
+.ct-reply, .rv-when { color: var(--color-olive-muted); }
+.rv { padding-top: calc(var(--nav-h) + clamp(2rem, 5vw, 4rem)); }
+.rv-intro { display: grid; gap: 1rem; align-content: start; }
+.rv-h { font-family: var(--font-display); font-weight: 400; font-size: 1.875rem; line-height: 1.1; margin-top: 1rem; }
+.rv-form .rv-h { margin: 0 0 1.25rem; }
+.rv-form { padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: var(--radius-lg); background: var(--color-matcha); align-self: start; }
+.rv-form .field-control { background: var(--color-sand); }
+.rv-free { font-weight: 600; }
+
+/* ---------- Legal ---------- */
+.legal { padding-top: calc(var(--nav-h) + clamp(2rem, 5vw, 4rem)); }
+.legal-inner { max-width: 48rem; }
+.legal-draft { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: 0.9rem 1rem; margin-bottom: 2rem; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1.5px var(--color-espresso); }
+.legal-sec { padding-block: 1.5rem; border-top: 1px solid var(--color-line-strong); display: grid; gap: 0.75rem; }
+.legal .sec-title { margin-bottom: 1.5rem; }
+.legal-sec h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.625rem; line-height: 1.15; }
+.legal-sec p { max-width: 66ch; }

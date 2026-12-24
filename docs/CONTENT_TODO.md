@@ -57,9 +57,8 @@ Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item 
 
 ## Placeholders live on the site after Phase 2
 - [ ] E-mail is hidden everywhere until you give us one. Contact currently shows WhatsApp only (+383 44 112 011, from the brief).
-- [ ] "Imprint", "Privacy" and "Free website review" links lead to the 404 page until Phase 4 builds those pages.
-- [x] Work, Services, Packages and Process are built (Phase 3). About and Contact are a short "coming in the next phase" placeholder until Phase 4.
-- [ ] Project pages link "Free website review" (/review) and "Start a project" (/#contact); both are completed in Phase 4.
+- [x] Work, Services, Packages and Process (Phase 3); About, FAQ and Contact (Phase 4) are built.
+- [x] /review, /imprint and /privacy exist (Phase 4).
 - [ ] Logo: the nav and footer use the Instrument Serif wordmark generated in Phase 2. Replace it if you have a logo file.
 
 ## Technical
@@ -80,3 +79,16 @@ Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item 
 
 ## Tools
 - [ ] The Composio web-search wallet is empty, so name checks used the built-in web search. Top up if you want Composio used: https://dashboard.composio.dev/~/org/connect/team/budget?add-funds=true&org_id=ok_3Vtm4dnTFgH8
+
+## Phase 4 (2026-12-24): placeholders now visible on the site
+- [ ] **About:** "Why we started" (your story, 2–4 sentences). Shown as "Our story follows".
+- [ ] **About:** a short bio for each founder, and photos (until then: initials on matcha, never stock photos).
+- [ ] **About:** both founders are titled "Co-founder" (DE "Co-Founder", SQ "Co-founder"), because the German and Albanian words are gendered. Tell us if you prefer "Mitgründerin/Mitgründer" or "Bashkëthemeluese/Bashkëthemelues" per person.
+- [ ] **FAQ:** typical project duration; languages you speak with clients; who owns the website and domain afterwards (proposed: the client, fully); payment terms. These four show a placeholder and are left out of the FAQ structured data until answered.
+- [ ] **Contact:** expected reply time (e.g. within one working day). Placeholder shown.
+- [ ] **Review page:** how long until the visitor gets the review. Placeholder shown. Please also confirm the five review points.
+- [ ] **Imprint:** legal name, legal form, postal address, business registration number, e-mail.
+- [ ] **Privacy policy:** exact retention period for enquiries. Both legal pages are marked as drafts; please have them checked (this is not legal advice).
+- [ ] **Contact form budget options** (under 2,000 / 2,000–5,000 / 5,000–10,000 / more than 10,000 CHF/EUR / not sure): OK?
+- [ ] **Resend:** until RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL are set in .env.local (and on Vercel), both forms validate, then tell the visitor the form is not connected yet and offer WhatsApp with the message already written.
+- Translations to review (Phase 4): DE "Gründende" (gender-neutral for "founders"), DE "Lieferzeit" for the review delivery time, SQ "Të dhënat ligjore" for Imprint.

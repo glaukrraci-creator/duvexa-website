@@ -96,9 +96,6 @@ html[data-menu="open"] .nav { background: transparent; box-shadow: none; backdro
 .footer-legal a { color: var(--color-olive-muted); }
 
 /* ---------- placeholder section (Phase 2 only) ---------- */
-.placeholder-section { background: var(--color-sand); padding-block: var(--section-pad); }
-.placeholder-section h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-display-m); margin-bottom: 0.5rem; }
-.placeholder-section p { color: var(--color-olive-muted); }
 
 /* ---------- 404 ---------- */
 .nf { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; padding: calc(var(--nav-h) + 2rem) var(--gutter) 3rem; }

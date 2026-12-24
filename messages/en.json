@@ -284,8 +284,108 @@
       }
     }
   },
-  "soon": {
-    "title": "About, FAQ and contact",
-    "text": "These sections are added in the next build phase."
+  "about": {
+    "kicker": "About",
+    "title": "Two founders. Every project, together.",
+    "intro": "DUVEXA is a new web studio founded by Yllka Dedinca and Glauk Rraci. We design and build websites for small service businesses, and we both work on every project: design, development and talking with you.",
+    "whyTitle": "Why we started",
+    "whyTodo": "Our story follows",
+    "howTitle": "How we work",
+    "how": [
+      "You talk directly to both founders, from the first call to launch.",
+      "A fixed scope and a fixed price, agreed in writing before we start.",
+      "Fast, mobile-friendly websites built with modern technology.",
+      "Short, clear updates, so you always know the next step."
+    ],
+    "foundersTitle": "The founders",
+    "role": "Co-founder",
+    "bioTodo": "Short bio follows",
+    "photoTodo": "Photo follows"
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "title": "Questions we hear often.",
+    "text": "Short answers to what business owners usually ask before they start."
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Let’s talk about your website.",
+    "text": "Tell us about your business and what you need. We reply personally, with a clear plan and a fixed price.",
+    "direct": "Or write to us directly",
+    "replyTime": "Reply time",
+    "replyTodo": "Reply time to confirm",
+    "booking": "Book a call"
+  },
+  "form": {
+    "name": "Name",
+    "email": "E-mail",
+    "company": "Company",
+    "website": "Current website",
+    "service": "What do you need?",
+    "budget": "Budget",
+    "message": "Your message",
+    "optional": "optional",
+    "consent": "I agree that DUVEXA uses my details to answer this request, as described in the <link>privacy policy</link>.",
+    "choose": "Please choose",
+    "notSure": "Not sure yet",
+    "budgets": {
+      "b1": "Under 2,000 CHF/EUR",
+      "b2": "2,000–5,000 CHF/EUR",
+      "b3": "5,000–10,000 CHF/EUR",
+      "b4": "More than 10,000 CHF/EUR",
+      "b5": "Not sure yet"
+    },
+    "url": "Website address",
+    "honeypot": "Leave this field empty",
+    "submitContact": "Send message",
+    "submitReview": "Request my free review",
+    "sending": "Sending",
+    "errors": {
+      "required": "Please fill in this field.",
+      "email": "Please enter a valid e-mail address, for example name@company.ch.",
+      "url": "Please enter your website address, for example yourbusiness.ch.",
+      "message": "Please write a few more words (at least 20 characters).",
+      "consent": "Please agree so that we can answer you.",
+      "tooLong": "This is too long.",
+      "summary": "Please check the highlighted fields."
+    },
+    "sentTitle": "Thank you. Your message is on its way.",
+    "sentText": "We reply personally by e-mail.",
+    "reviewSentTitle": "Thank you. Your request is on its way.",
+    "reviewSentText": "We look at your website ourselves and send you the review by e-mail.",
+    "fallbackTitle": "Our form is not connected yet.",
+    "fallbackText": "Your message has not been sent. Please send it to us on WhatsApp instead; we have already written the text for you.",
+    "fallbackCta": "Send on WhatsApp",
+    "errorText": "Something went wrong and your message was not sent. Please try again, or write to us on WhatsApp.",
+    "rateLimited": "You have sent several messages in a short time. Please wait a few minutes, or write to us on WhatsApp.",
+    "waGreeting": "Hello DUVEXA,",
+    "waReview": "Hello DUVEXA, I would like a free review of my website."
+  },
+  "review": {
+    "metaTitle": "Free website review",
+    "metaDescription": "Send us your website address. The two DUVEXA founders look at it personally and send you a short, honest review by e-mail, free of charge.",
+    "kicker": "Free website review",
+    "title": "A free, honest look at your website.",
+    "lede": "Send us your website address. We, the two founders, look at it ourselves and send you a short review by e-mail.",
+    "whatTitle": "What you receive",
+    "points": [
+      "How your website works on a phone",
+      "How quickly it loads",
+      "Whether visitors quickly see what you offer and how to contact you",
+      "The basics of how you appear on Google",
+      "Concrete suggestions you can act on, with or without us"
+    ],
+    "free": "Free and without obligation.",
+    "when": "Delivery time",
+    "whenTodo": "Delivery time to confirm",
+    "formTitle": "Request your review"
+  },
+  "legal": {
+    "draft": "Draft",
+    "draftNote": "This page is a draft that we are still reviewing. It is not legal advice.",
+    "imprintTitle": "Imprint",
+    "privacyTitle": "Privacy Policy",
+    "imprintDescription": "Imprint of DUVEXA: operator and contact.",
+    "privacyDescription": "How DUVEXA handles personal data from this website and its forms."
   }
 }

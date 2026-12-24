@@ -284,8 +284,108 @@
       }
     }
   },
-  "soon": {
-    "title": "Über uns, FAQ und Kontakt",
-    "text": "Diese Bereiche folgen in der nächsten Bauphase."
+  "about": {
+    "kicker": "Über uns",
+    "title": "Zwei Gründende. Jedes Projekt gemeinsam.",
+    "intro": "DUVEXA ist ein neues Webstudio, gegründet von Yllka Dedinca und Glauk Rraci. Wir gestalten und bauen Websites für kleine Dienstleistungsbetriebe und arbeiten beide an jedem Projekt mit: Design, Entwicklung und das Gespräch mit Ihnen.",
+    "whyTitle": "Warum wir angefangen haben",
+    "whyTodo": "Unsere Geschichte folgt",
+    "howTitle": "So arbeiten wir",
+    "how": [
+      "Sie sprechen direkt mit beiden Gründenden, vom ersten Gespräch bis zum Launch.",
+      "Fester Umfang und Fixpreis, schriftlich vereinbart, bevor wir beginnen.",
+      "Schnelle, handyfreundliche Websites mit moderner Technik.",
+      "Kurze, klare Updates, damit Sie immer wissen, was als Nächstes kommt."
+    ],
+    "foundersTitle": "Die Gründenden",
+    "role": "Co-Founder",
+    "bioTodo": "Kurzbiografie folgt",
+    "photoTodo": "Foto folgt"
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "title": "Häufige Fragen.",
+    "text": "Kurze Antworten auf das, was Geschäftsinhaberinnen und -inhaber vor dem Start meist fragen."
+  },
+  "contact": {
+    "kicker": "Kontakt",
+    "title": "Sprechen wir über Ihre Website.",
+    "text": "Erzählen Sie uns von Ihrem Unternehmen und was Sie brauchen. Wir antworten persönlich, mit einem klaren Plan und einem Fixpreis.",
+    "direct": "Oder schreiben Sie uns direkt",
+    "replyTime": "Antwortzeit",
+    "replyTodo": "Antwortzeit wird bestätigt",
+    "booking": "Gespräch buchen"
+  },
+  "form": {
+    "name": "Name",
+    "email": "E-Mail",
+    "company": "Firma",
+    "website": "Aktuelle Website",
+    "service": "Was brauchen Sie?",
+    "budget": "Budget",
+    "message": "Ihre Nachricht",
+    "optional": "optional",
+    "consent": "Ich bin einverstanden, dass DUVEXA meine Angaben zur Beantwortung dieser Anfrage verwendet, wie in der <link>Datenschutzerklärung</link> beschrieben.",
+    "choose": "Bitte wählen",
+    "notSure": "Noch unklar",
+    "budgets": {
+      "b1": "Unter 2000 CHF/EUR",
+      "b2": "2000–5000 CHF/EUR",
+      "b3": "5000–10 000 CHF/EUR",
+      "b4": "Über 10 000 CHF/EUR",
+      "b5": "Noch unklar"
+    },
+    "url": "Adresse der Website",
+    "honeypot": "Dieses Feld bitte leer lassen",
+    "submitContact": "Nachricht senden",
+    "submitReview": "Kostenlose Analyse anfordern",
+    "sending": "Wird gesendet",
+    "errors": {
+      "required": "Bitte füllen Sie dieses Feld aus.",
+      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@firma.ch.",
+      "url": "Bitte geben Sie die Adresse Ihrer Website ein, zum Beispiel ihrbetrieb.ch.",
+      "message": "Bitte schreiben Sie etwas mehr (mindestens 20 Zeichen).",
+      "consent": "Bitte stimmen Sie zu, damit wir Ihnen antworten können.",
+      "tooLong": "Das ist zu lang.",
+      "summary": "Bitte prüfen Sie die markierten Felder."
+    },
+    "sentTitle": "Vielen Dank. Ihre Nachricht ist unterwegs.",
+    "sentText": "Wir antworten Ihnen persönlich per E-Mail.",
+    "reviewSentTitle": "Vielen Dank. Ihre Anfrage ist unterwegs.",
+    "reviewSentText": "Wir sehen uns Ihre Website selbst an und senden Ihnen die Analyse per E-Mail.",
+    "fallbackTitle": "Unser Formular ist noch nicht verbunden.",
+    "fallbackText": "Ihre Nachricht wurde nicht gesendet. Bitte senden Sie sie uns stattdessen per WhatsApp; den Text haben wir bereits für Sie vorbereitet.",
+    "fallbackCta": "Per WhatsApp senden",
+    "errorText": "Etwas ist schiefgelaufen, Ihre Nachricht wurde nicht gesendet. Bitte versuchen Sie es erneut oder schreiben Sie uns per WhatsApp.",
+    "rateLimited": "Sie haben in kurzer Zeit mehrere Nachrichten gesendet. Bitte warten Sie einige Minuten oder schreiben Sie uns per WhatsApp.",
+    "waGreeting": "Guten Tag DUVEXA,",
+    "waReview": "Guten Tag DUVEXA, ich hätte gerne eine kostenlose Analyse meiner Website."
+  },
+  "review": {
+    "metaTitle": "Kostenlose Website-Analyse",
+    "metaDescription": "Senden Sie uns die Adresse Ihrer Website. Die beiden Gründenden von DUVEXA sehen sie sich persönlich an und senden Ihnen kostenlos eine kurze, ehrliche Analyse per E-Mail.",
+    "kicker": "Kostenlose Website-Analyse",
+    "title": "Ein kostenloser, ehrlicher Blick auf Ihre Website.",
+    "lede": "Senden Sie uns die Adresse Ihrer Website. Wir, die beiden Gründenden, sehen sie uns selbst an und senden Ihnen eine kurze Analyse per E-Mail.",
+    "whatTitle": "Das erhalten Sie",
+    "points": [
+      "Wie Ihre Website auf dem Handy funktioniert",
+      "Wie schnell sie lädt",
+      "Ob Besucher schnell sehen, was Sie anbieten und wie sie Sie erreichen",
+      "Die Grundlagen, wie Sie bei Google erscheinen",
+      "Konkrete Vorschläge, die Sie umsetzen können, mit oder ohne uns"
+    ],
+    "free": "Kostenlos und unverbindlich.",
+    "when": "Lieferzeit",
+    "whenTodo": "Lieferzeit wird bestätigt",
+    "formTitle": "Analyse anfordern"
+  },
+  "legal": {
+    "draft": "Entwurf",
+    "draftNote": "Diese Seite ist ein Entwurf, den wir noch prüfen. Sie ist keine Rechtsberatung.",
+    "imprintTitle": "Impressum",
+    "privacyTitle": "Datenschutzerklärung",
+    "imprintDescription": "Impressum von DUVEXA: Betreiber und Kontakt.",
+    "privacyDescription": "Wie DUVEXA mit Personendaten auf dieser Website und in den Formularen umgeht."
   }
 }

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { PackagesSection } from "@/components/sections/PackagesSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { SectionMotion } from "@/components/sections/SectionMotion";
@@ -27,8 +30,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations("soon");
-
   // Sand and matcha alternate section by section (arrangement 1). The story ends on matcha.
   return (
     <>
@@ -37,14 +38,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <ServicesSection locale={locale} />
       <PackagesSection locale={locale} />
       <ProcessSection locale={locale} />
-      {/* [Phase 4] About, FAQ and Contact replace this placeholder; the nav anchors live here until then. */}
-      <section className="placeholder-section" aria-labelledby="soon-title">
-        <div className="container-x">
-          <h2 id="soon-title">{t("title")}</h2>
-          <p>{t("text")}</p>
-          <span id="about" /><span id="contact" />
-        </div>
-      </section>
+      <AboutSection locale={locale} />
+      <FaqSection locale={locale} />
+      <ContactSection locale={locale} />
       <SectionMotion />
     </>
   );

@@ -2,7 +2,7 @@ import { test } from "@playwright/test";
 import { storyAt, storyReady } from "./helpers";
 
 /** Visual record for the phase report: every story step, 3 viewports, EN + DE (+ SQ hero). Run: npm run shots */
-const PHASE = process.env.PHASE ?? "3";
+const PHASE = process.env.PHASE ?? "4";
 const DIR = `docs/screenshots/phase-${PHASE}`;
 const VIEWPORTS = [
   { name: "390", width: 390, height: 844 },
@@ -56,7 +56,7 @@ for (const vp of VIEWPORTS) {
 }
 
 /* Phase 3: home sections and project pages. Run: npx playwright test --project=shots --grep "sections|project" */
-const SECTIONS = ["work", "services", "packages", "process"];
+const SECTIONS = ["work", "services", "packages", "process", "about", "faq", "contact"];
 
 /** Tall captures render beyond the viewport: hide fixed UI (nav, off-screen skip link) and load every lazy image first. */
 async function prepareTallCapture(page: import("@playwright/test").Page) {
@@ -64,7 +64,7 @@ async function prepareTallCapture(page: import("@playwright/test").Page) {
     for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
     await Promise.all([...document.images].map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))));
   });
-  await page.addStyleTag({ content: ".nav, .skip-link { visibility: hidden !important; } /* element captures taller than the viewport: render skipped sections */ #work, #services, #packages, #process { content-visibility: visible !important; }" });
+  await page.addStyleTag({ content: ".nav, .skip-link { visibility: hidden !important; } /* element captures taller than the viewport: render skipped sections */ #work, #services, #packages, #process, #about, #faq { content-visibility: visible !important; }" });
 }
 for (const vp of VIEWPORTS) {
   for (const locale of ["en", "de", "sq"]) {
@@ -95,6 +95,40 @@ for (const vp of VIEWPORTS) {
         await prepareTallCapture(page);
         await page.waitForTimeout(900);
         await page.screenshot({ path: `${DIR}/${locale}-${vp.name}-project-${slug}-full.png`, fullPage: true });
+      });
+    }
+
+    for (const path of ["review", "imprint", "privacy"]) {
+      if (locale === "sq" && path !== "review") continue;
+      test(`page ${locale} ${vp.name} ${path}`, async ({ page }) => {
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+        await page.goto(`/${locale}/${path}`);
+        await page.screenshot({ path: `${DIR}/${locale}-${vp.name}-${path}-top.png` });
+        await prepareTallCapture(page);
+        await page.screenshot({ path: `${DIR}/${locale}-${vp.name}-${path}-full.png`, fullPage: true });
+      });
+    }
+
+    // Form states: client-side errors after an empty submit, and the WhatsApp fallback (no Resend keys in tests).
+    if (locale !== "sq") {
+      test(`form states ${locale} ${vp.name}`, async ({ page }) => {
+        await page.setExtraHTTPHeaders({ "x-forwarded-for": `203.0.113.${vp.width % 250}${locale === "de" ? 1 : 2}` });
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+        await page.goto(`/${locale}/review`);
+        await page.addStyleTag({ content: ".nav, .skip-link, .cursor { visibility: hidden !important; }" });
+        await page.getByRole("button", { name: /review|Analyse/i }).click();
+        await page.mouse.move(-10, -10);
+        await page.waitForTimeout(600);
+        await page.locator(".rv-form").screenshot({ path: `${DIR}/${locale}-${vp.name}-form-errors.png` });
+        await page.locator('input[name="url"]').fill("example-business.ch");
+        await page.locator('input[name="name"]').fill("Test Person");
+        await page.locator('input[name="email"]').fill("test@example.com");
+        await page.locator('input[name="consent"]').check();
+        await page.getByRole("button", { name: /review|Analyse/i }).click();
+        await page.locator(".form-result").waitFor();
+        await page.mouse.move(-10, -10);
+        await page.waitForTimeout(400);
+        await page.locator(".rv-form").screenshot({ path: `${DIR}/${locale}-${vp.name}-form-fallback.png` });
       });
     }
   }

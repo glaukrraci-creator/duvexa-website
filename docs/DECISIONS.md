@@ -189,3 +189,17 @@ URL `https://octadent-demo.vercel.app/sq`. What it really has:
   - The four home sections use `content-visibility: auto` (`contain-intrinsic-size: auto 1600px`), which halves the first layout on mobile. Because skipped sections change height as they render (and service rows and images do too), the motion runtime watches the page height and calls `ScrollTrigger.refresh()` (debounced 200 ms). A test opens every service row and checks the Process indicator still matches the scroll position.
 - **Built concepts (`built: true`):** a prototype we really built for a business that has not approved being shown is presented as a concept under a fictional brand, with a drawn mock-up only (never its screenshots). It keeps the "Concept project" label, but its page says "Features" / "Technologies" because those are real. First case: Volthalde (online shop). Its theme "shop" (matcha) is the fourth mock-up theme.
 - **New project type `product` ("Own product" / "Eigenes Produkt" / "Produkt i yni"):** software we built and own ourselves. Honest alternative to "Live demo" when there is no public link, and to "Concept" when it is real. First case: HR Portal. Projects without a phone screenshot or mock-up show only the desktop window.
+
+---
+
+## 8. Phase 4 implementation decisions (2026-12-24)
+
+- **Home order and colour:** … Process (matcha) → About (sand) → FAQ (matcha) → Contact (sand) → footer (matcha).
+- **Forms without new packages:** one shared validator (`src/lib/forms.ts`) runs in the browser for instant feedback and in the server action as the source of truth. Mail goes through Resend's REST API with `fetch`, so no SDK is installed. Order on the server: honeypot (a filled one is accepted silently and dropped) → validation → rate limit (8 per 10 minutes per IP and form, in memory per server instance: best effort on Vercel) → send, or return the WhatsApp fallback when the Resend variables are missing.
+- **Works without JavaScript:** the form posts to the server action natively; the server re-renders with errors and the typed values.
+- **Fallback:** without Resend keys the visitor is told plainly that the form is not connected yet and gets a WhatsApp link with all their answers pre-written. Nothing is silently lost.
+- **Error states:** transitions-dev 12 (error shake) and 40 (button loading), on the shared motion tokens. Deviation (emil-design-eng): errors do not auto-revert after 3 s; they stay until the field is fixed, because a message that disappears before it is read is an accessibility problem. The palette has no error hue, so errors use a heavier espresso border, an icon and text; colour is never the only signal.
+- **FAQ:** answers live in `src/content/faq.ts` and match packages.ts. Unanswered questions show a marked placeholder and are excluded from the FAQPage structured data.
+- **Translations stay on the server:** form labels are passed to the client form as props; the client provider still only carries the nav namespaces.
+- **Known framework quirk:** if a visitor clicks an internal link before the page has finished hydrating, Next.js can keep the previous page's `<link rel="canonical">` in `<head>` next to the new one. A fresh load (what search engines read) always has exactly one correct canonical. Reproduced on every route at 6× CPU throttling; not caused by our code.
+- **Contrast fix:** inactive Process step numbers use espresso; olive-muted was 4.42:1 on the dimmed matcha (Lighthouse).

@@ -19,7 +19,7 @@ export default defineConfig({
     timeout: 120_000,
   },
   projects: [
-    { name: "smoke", testMatch: /(smoke|a11y|tokens|content|work)\.spec\.ts/, use: { ...devices["Desktop Chrome"], channel: "chrome" } },
+    { name: "smoke", testMatch: /(smoke|a11y|tokens|content|work|forms)\.spec\.ts/, use: { ...devices["Desktop Chrome"], channel: "chrome" } },
     { name: "shots", testMatch: /shots\.spec\.ts/, workers: 2 },
   ],
 });

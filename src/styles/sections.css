@@ -8,7 +8,7 @@
 /* Sections start below the pinned story: skip their layout and paint until they near the viewport.
    Halves the first layout on mobile. Heights are remembered after the first render (auto), and the
    motion runtime refreshes ScrollTrigger when the page height changes. */
-#work, #services, #packages, #process { content-visibility: auto; contain-intrinsic-size: auto 1600px; }
+#work, #services, #packages, #process, #about, #faq { content-visibility: auto; contain-intrinsic-size: auto 1600px; }
 .sec-sand { background: var(--color-sand); }
 .sec-matcha { background: var(--color-matcha); }
 .sec-head { display: grid; gap: 1rem; max-width: 76rem; }
@@ -313,7 +313,7 @@ html.motion-ok .process-rail i { transform: scaleY(0); }
 }
 .pstep-num { display: block; font-size: var(--text-label); font-weight: 600; letter-spacing: 0.08em; color: var(--color-forest); transition: color var(--duration-fast) ease; }
 html.motion-ok .pstep:not([data-active])::before { background: var(--color-matcha); box-shadow: 0 0 0 4px var(--color-matcha), inset 0 0 0 2px var(--color-olive-muted); }
-html.motion-ok .pstep:not([data-active]) .pstep-num { color: var(--color-olive-muted); }
+html.motion-ok .pstep:not([data-active]) .pstep-num { color: var(--color-espresso); /* olive-muted fell to 4.42:1 on the dimmed matcha */ }
 .pstep-title { font-family: var(--font-display); font-weight: 400; font-size: var(--text-display-m); line-height: 1.05; margin: 0.35rem 0 1.25rem; }
 .pstep-dl { display: grid; gap: 1rem; }
 @media (min-width: 48rem) { .pstep-dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
