@@ -230,7 +230,9 @@
     "fixedNote": "Fixpreis, bestätigt nach einem kurzen Gespräch.",
     "everyIncludes": "In jedem Paket enthalten",
     "todoPrice": "Preis folgt",
-    "todoIncludes": "Noch offen: Korrekturrunden, Übergabe, 30 Tage Support"
+    "todoIncludes": "Noch offen: Übergabe, Support nach dem Launch",
+    "careText": "Optional, nach dem Launch:",
+    "perMonth": "pro Monat"
   },
   "process": {
     "kicker": "Ablauf",

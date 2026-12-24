@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { packages } from "../src/content/packages";
+import { carePlan, packages } from "../src/content/packages";
 import { projects } from "../src/content/projects";
 
 const LOCALES = ["en", "de", "sq"] as const;
@@ -24,7 +24,7 @@ test("project and package texts exist in every language", () => {
     if (LOCALES.every((l) => l in rec)) return LOCALES.filter((l) => !String(rec[l] ?? "").trim()).map((l) => `${path}.${l}`);
     return Object.entries(rec).flatMap(([k, v]) => walk(v, `${path}.${k}`));
   };
-  expect([...walk(projects, "projects"), ...walk(packages, "packages")]).toEqual([]);
+  expect([...walk(projects, "projects"), ...walk(packages, "packages"), ...walk(carePlan, "carePlan")]).toEqual([]);
 });
 
 test("German copy uses ss, never ß", () => {

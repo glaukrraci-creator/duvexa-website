@@ -230,7 +230,9 @@
     "fixedNote": "Çmim fiks, i konfirmuar pas një bisede të shkurtër.",
     "everyIncludes": "Çdo paketë përfshin",
     "todoPrice": "Çmimi do të konfirmohet",
-    "todoIncludes": "Për t’u konfirmuar: rishikime, dorëzim, 30 ditë mbështetje"
+    "todoIncludes": "Për t’u konfirmuar: dorëzimi, mbështetja pas lansimit",
+    "careText": "Opsional, pas lansimit:",
+    "perMonth": "në muaj"
   },
   "process": {
     "kicker": "Procesi",

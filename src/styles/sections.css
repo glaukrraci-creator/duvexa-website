@@ -261,6 +261,12 @@ html:not(.js) .svc-inner { opacity: 1; filter: none; }
 .pk-alt { color: var(--color-olive-muted); font-weight: 500; }
 .pk-amount-todo { font-size: 1rem; line-height: 1.8; }
 .pk-cta { margin-top: auto; align-self: flex-start; }
+.pk-care { margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); display: grid; gap: 0.5rem 2rem; align-items: baseline; }
+@media (min-width: 48rem) { .pk-care { grid-template-columns: auto 1fr auto; } }
+.pk-care-name { font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; line-height: 1.1; }
+.pk-care-text { color: var(--color-olive-muted); }
+.pk-care-price { font-size: 1.25rem; font-weight: 600; white-space: nowrap; }
+.pk-care-price .pk-from { display: inline; }
 .pk-notes { margin-top: 2rem; display: grid; gap: 0.5rem; color: var(--color-olive-muted); line-height: 1.8; }
 .pk-notes-label { font-weight: 600; color: var(--color-espresso); }
 

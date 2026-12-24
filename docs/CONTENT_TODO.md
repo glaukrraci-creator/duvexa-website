@@ -17,16 +17,17 @@ Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item 
 - [ ] Should "based in Kosovo, working remotely" appear on the site, and where (About, Imprint, footer)?
 
 ## Offer and prices (brief §5C, §5E, §5G)
-- [ ] Starter: scope + starting price in **CHF and EUR**. Site shows a dashed "Price to follow" placeholder. Draft scope from the brief: up to 5 pages, mobile-first, contact form, basic SEO.
-- [ ] Business: scope + starting price in **CHF and EUR**. Placeholder shown. Draft scope: up to 10 pages, several languages, booking or enquiry flow, local SEO.
-- [ ] Custom: confirm the draft scope ("scope defined together; e-commerce, portals or web apps; written scope and fixed-price quote"), price "on request"
-- [ ] What every package includes (revisions? handover? 30 days of support?). Placeholder shown under the packages.
+- [x] Starter: from CHF 1'790 / EUR 1'890; up to 5 pages, mobile-first, contact form, basic on-page SEO, Google Business Profile setup, 2 revision rounds (2026-12-24)
+- [x] Business: from CHF 2'990 / EUR 3'190; up to 10 pages, 2 languages, booking or enquiry flow, local SEO, analytics, 3 revision rounds (2026-12-24)
+- [x] Custom: on request (2026-12-24). The three Custom bullet points are still our wording; tell us if you want them changed.
+- [ ] What every package includes besides the listed scope (handover? support after launch?). Revision rounds are now per package. Placeholder shown under the packages.
 - [ ] Typical project duration (e.g. 3–6 weeks). Positioning P2 depends on it. Placeholder shown in the Process section.
 - [ ] Support period after launch (Process step 6 says "for the time agreed in your package")
 - [ ] Review the six process steps (what happens / what you receive / what we need) and the seven service texts
 - [ ] Expected reply time (e.g. within one working day)
 - [ ] Payment terms (e.g. 50% upfront, 50% at launch)
-- [ ] Hosting and maintenance: do you offer it, at what price, or does the client host it themselves?
+- [x] Care plan (hosting, updates, small changes): from CHF 49 / EUR 49 per month, shown under the packages (2026-12-24)
+- [ ] Care plan: who pays for the domain, and what counts as a "small change"? (for the FAQ)
 - [ ] Who owns the website and domain after launch (proposed answer: the client, fully)
 
 ## People (brief §5F)
@@ -67,6 +68,8 @@ Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item 
   - Phase 2, DE: step 4 "Damit aus Besuchern Kunden werden." uses the generic masculine (alternative: "Damit aus Besuchen Anfragen werden.")
   - Phase 3, DE: "Kundschaft" used for "customers/clients" (alternative: "Kundinnen und Kunden")
   - Phase 3, DE: "Fixpreis-Offerte" (Swiss usage) for "fixed-price quote"
+  - Phase 3, DE: "Besucherstatistik" for "analytics", "Betreuungsplan" for "care plan"
+  - Phase 3, SQ: "Plani i mirëmbajtjes" for "care plan", "Statistika e vizitorëve" for "analytics"
   - Phase 3, SQ: all service, package, process and project texts need a native check
   - Phase 2, SQ: hero "Uebfaqe që i sjellin biznesit tuaj kërkesa të reja." and the whole story copy need a native check
 

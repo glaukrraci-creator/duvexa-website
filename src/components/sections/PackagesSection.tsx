@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { everyPackageIncludes, packages } from "@/content/packages";
+import { carePlan, everyPackageIncludes, packages } from "@/content/packages";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { Todo } from "@/components/ui/Todo";
@@ -53,6 +53,15 @@ export async function PackagesSection({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        <div className="pk-care">
+          <h3 className="pk-care-name">{carePlan.name[locale]}</h3>
+          <p className="pk-care-text">{t("careText")} {carePlan.includes[locale]}</p>
+          <p className="pk-care-price">
+            <span className="pk-from">{t("from")} </span>
+            {money(carePlan.price.chf, "CHF", locale)}
+            <span className="pk-alt"> · {money(carePlan.price.eur, "EUR", locale)} {t("perMonth")}</span>
+          </p>
+        </div>
         <div className="pk-notes">
           <p>{t("fixedNote")}</p>
           <p>

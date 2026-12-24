@@ -230,7 +230,9 @@
     "fixedNote": "Fixed price, confirmed after a short call.",
     "everyIncludes": "Every package includes",
     "todoPrice": "Price to confirm",
-    "todoIncludes": "To confirm: revisions, handover, 30 days of support"
+    "todoIncludes": "To confirm: handover, support after launch",
+    "careText": "Optional, after launch:",
+    "perMonth": "per month"
   },
   "process": {
     "kicker": "Process",

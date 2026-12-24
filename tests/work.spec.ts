@@ -68,9 +68,12 @@ test.describe("work, services, process", () => {
     await ctx.close();
   });
 
-  test("packages show CHF and EUR placeholders until prices are set", async ({ page }) => {
+  test("packages show starting prices in CHF and EUR, and the care plan", async ({ page }) => {
     await page.goto("/de");
-    await expect(page.locator('#packages [data-todo^="price-"]')).toHaveCount(2);
+    await expect(page.locator('#packages [data-todo^="price-"]')).toHaveCount(0);
+    await expect(page.locator("#packages .pk").first()).toContainText(/CHF\s?1['’]790/);
+    await expect(page.locator("#packages .pk").first()).toContainText(/EUR\s?1['’]890/);
+    await expect(page.locator("#packages .pk-care")).toContainText("Betreuungsplan");
     await expect(page.locator("#packages .pk")).toHaveCount(3);
     await expect(page.getByText("Auf Anfrage")).toBeVisible();
   });
