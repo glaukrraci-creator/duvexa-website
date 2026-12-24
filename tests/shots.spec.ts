@@ -84,7 +84,7 @@ for (const vp of VIEWPORTS) {
       }
     });
 
-    for (const slug of locale === "sq" ? ["octadent"] : ["octadent", "garage-talgrund", "flussberg-haustechnik", "zahnpraxis-weidblick"]) {
+    for (const slug of locale === "sq" ? ["octadent", "volthalde"] : ["octadent", "garage-talgrund", "flussberg-haustechnik", "zahnpraxis-weidblick", "volthalde"]) {
       test(`project ${locale} ${vp.name} ${slug}`, async ({ page }) => {
         await page.setViewportSize({ width: vp.width, height: vp.height });
         await page.goto(`/${locale}/work/${slug}`);

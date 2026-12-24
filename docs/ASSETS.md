@@ -10,7 +10,7 @@
 | Story illustration (browser window, "Praxis Muster" mini-site, booking card) | hand-built DOM/SVG/CSS | ours | scroll story, 404 page |
 
 | OctaDent screenshots (`public/work/octadent/*.webp`) | captured read-only from our own demo `octadent-demo.vercel.app` (home and digital-workflow pages), converted to WebP | ours (demo we built); cropped so no lab contact details are visible; permission question open in CONTENT_TODO | Work section, OctaDent project page |
-| Concept-project mockups (Zahnpraxis Weidblick, Flussberg Haustechnik, Garage Talgrund) | hand-built DOM/CSS (`src/components/work/SiteMockup.tsx`) | ours; the brands are fictional | Work section, project pages |
+| Concept-project mockups (Zahnpraxis Weidblick, Flussberg Haustechnik, Garage Talgrund, Volthalde) | hand-built DOM/CSS (`src/components/work/SiteMockup.tsx`) | ours; the brands are fictional | Work section, project pages |
 
 No stock photos, icon sets or third-party illustrations are used so far.
 "Praxis Muster" and `praxis-muster.ch` / `your-business.ch` are fictional placeholders inside the illustration (see CONTENT_TODO).

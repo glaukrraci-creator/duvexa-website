@@ -4,9 +4,9 @@ import { storyReady } from "./helpers";
 test.describe("work, services, process", () => {
   test("work list shows every project with its honesty label", async ({ page }) => {
     await page.goto("/en");
-    await expect(page.locator("#work .wk")).toHaveCount(4);
+    await expect(page.locator("#work .wk")).toHaveCount(5);
     await expect(page.locator("#work .tag", { hasText: "Live demo" })).toHaveCount(1);
-    await expect(page.locator("#work .tag", { hasText: "Concept project" })).toHaveCount(3);
+    await expect(page.locator("#work .tag", { hasText: "Concept project" })).toHaveCount(4);
   });
 
   test("project card opens its detail page", async ({ page }) => {
@@ -38,6 +38,23 @@ test.describe("work, services, process", () => {
       expect(errors).toEqual([]);
     });
   }
+
+  // The shop prototype was prepared for a real business that has not approved being shown:
+  // nothing of theirs may appear anywhere on our site, in any language.
+  for (const path of ["/en", "/de", "/sq", "/en/work/volthalde", "/de/work/volthalde", "/sq/work/volthalde"]) {
+    test(`no trace of the unapproved business on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const html = (await page.content()).toLowerCase();
+      for (const word of ["rrota", "fushë kosov", "abi çarshi", "38345"]) expect(html, word).not.toContain(word);
+    });
+  }
+
+  test("built concept says Features, and is still labelled a concept", async ({ page }) => {
+    await page.goto("/en/work/volthalde");
+    await expect(page.locator(".pd-hero .tag")).toHaveText(/Concept project/);
+    await expect(page.locator("#pd-features")).toHaveText("Features");
+    await expect(page.getByText("We built it as a working prototype")).toBeVisible();
+  });
 
   test("unknown project is a 404", async ({ page }) => {
     const res = await page.goto("/en/work/not-a-project");

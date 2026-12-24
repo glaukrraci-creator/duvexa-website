@@ -102,13 +102,13 @@ export default async function ProjectPage({ params }: Params) {
               <p>{project.approach[locale]}</p>
             </section>
             <section className="pd-row" aria-labelledby="pd-features">
-              <h2 id="pd-features">{concept ? t("featuresConcept") : t("features")}</h2>
+              <h2 id="pd-features">{concept && !project.built ? t("featuresConcept") : t("features")}</h2>
               <ul className="checks">
                 {project.features.map((f) => <li key={f.en}>{f[locale]}</li>)}
               </ul>
             </section>
             <section className="pd-row" aria-labelledby="pd-tech">
-              <h2 id="pd-tech">{concept ? t("technologiesConcept") : t("technologies")}</h2>
+              <h2 id="pd-tech">{concept && !project.built ? t("technologiesConcept") : t("technologies")}</h2>
               <ul className="chips">
                 {project.technologies.map((x) => <li key={x}>{x}</li>)}
               </ul>

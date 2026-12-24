@@ -16,10 +16,11 @@ export type Shot = { src: string; width: number; height: number; alt: L };
 
 /**
  * A static mock-up of a fictional website, drawn in DOM/CSS (no image files).
- * Themes use only the DUVEXA palette: paper (light, serif), night (espresso, sans), workshop (sand, bold sans).
+ * Themes use only the DUVEXA palette: paper (light, serif), night (espresso, sans), workshop (sand, bold sans),
+ * shop (matcha, rounded sans).
  */
 export type Mockup = {
-  theme: "paper" | "night" | "workshop";
+  theme: "paper" | "night" | "workshop" | "shop";
   domain: string;
   brand: string;
   nav: [L, L, L, L];
@@ -41,6 +42,11 @@ export type Project = {
   industry: L;
   location: L;
   summary: L;
+  /**
+   * A concept we really built as a working prototype (not public, shown under a fictional brand).
+   * Its page says "Features" / "Technologies" instead of "What the concept shows" / "How we would build it".
+   */
+  built?: boolean;
   /** Shown as a highlighted note on the detail page (used for honest context). */
   note?: L;
   problem: L;
@@ -401,6 +407,106 @@ export const projects: Project[] = [
         { en: "Inspection prep", de: "MFK-Vorbereitung", sq: "Përgatitje për kontroll" },
       ],
       mobileBar: { en: "Call the garage", de: "Garage anrufen", sq: "Telefononi servisin" },
+    },
+  },
+  {
+    // Built by us as a working prototype. Shown ONLY under a fictional brand with drawn visuals:
+    // nothing of the business it was prepared for (name, logo, photos, products, contacts) may appear here.
+    slug: "volthalde",
+    title: "Volthalde",
+    type: "concept",
+    built: true,
+    industry: { en: "Online shop for e-bikes and e-scooters", de: "Onlineshop für E-Bikes und E-Scooter", sq: "Dyqan online për biçikleta dhe trotineta elektrike" },
+    location: { en: "Switzerland (fictional)", de: "Schweiz (fiktiv)", sq: "Zvicër (fiktive)" },
+    summary: {
+      en: "A working online shop we built as an example: browse the catalogue, check availability and order on WhatsApp with the product already filled in.",
+      de: "Ein funktionierender Onlineshop, den wir als Beispiel gebaut haben: Katalog durchsuchen, Verfügbarkeit prüfen und per WhatsApp bestellen, das Produkt ist schon ausgefüllt.",
+      sq: "Një dyqan online funksional që e ndërtuam si shembull: shfletoni katalogun, shihni disponueshmërinë dhe porositni në WhatsApp me produktin të plotësuar paraprakisht.",
+    },
+    note: {
+      en: "This is a concept project. We built it as a working prototype; it is shown here under a fictional brand, and the products and prices in the images are fictional. There is no client and there are no results to report.",
+      de: "Dies ist ein Konzeptprojekt. Wir haben es als funktionierenden Prototyp gebaut; hier wird es unter einer fiktiven Marke gezeigt, und Produkte und Preise auf den Bildern sind fiktiv. Es gibt keine Kundschaft und keine Ergebnisse zu berichten.",
+      sq: "Ky është një projekt koncept. E ndërtuam si prototip funksional; këtu shfaqet me një markë fiktive, dhe produktet e çmimet në imazhe janë fiktive. Nuk ka klient dhe nuk ka rezultate për të raportuar.",
+    },
+    problem: {
+      en: "A typical situation: a shop sells mostly through social media. Customers ask the same questions in messages (price, is it in stock, how do I order), and products disappear in the feed after a few days.",
+      de: "Eine typische Situation: Ein Geschäft verkauft vor allem über Social Media. Kundinnen und Kunden stellen in Nachrichten immer dieselben Fragen (Preis, an Lager?, wie bestellen?), und Produkte verschwinden nach wenigen Tagen im Feed.",
+      sq: "Një situatë tipike: një dyqan shet kryesisht përmes rrjeteve sociale. Klientët bëjnë të njëjtat pyetje në mesazhe (çmimi, a është në stok, si porositet), dhe produktet humbin në feed pas pak ditësh.",
+    },
+    approach: {
+      en: "A real catalogue with categories, search and sorting, where every product has its own page, price and availability. Ordering stays where customers already are: one tap opens WhatsApp with the product, price and link written in. Phones get a quick-action bar to call or write.",
+      de: "Ein echter Katalog mit Kategorien, Suche und Sortierung, in dem jedes Produkt eine eigene Seite mit Preis und Verfügbarkeit hat. Bestellt wird dort, wo die Kundschaft schon ist: Ein Tippen öffnet WhatsApp mit Produkt, Preis und Link im Text. Auf dem Handy gibt es eine Leiste, um direkt anzurufen oder zu schreiben.",
+      sq: "Një katalog i vërtetë me kategori, kërkim dhe renditje, ku çdo produkt ka faqen e vet, çmimin dhe disponueshmërinë. Porosia mbetet aty ku klientët janë tashmë: një prekje hap WhatsApp-in me produktin, çmimin dhe linkun të shkruar. Në telefon ka një shirit për të telefonuar ose shkruar menjëherë.",
+    },
+    features: [
+      {
+        en: "Catalogue with categories, search and sorting; a filtered view can be shared as a link",
+        de: "Katalog mit Kategorien, Suche und Sortierung; eine gefilterte Ansicht lässt sich als Link teilen",
+        sq: "Katalog me kategori, kërkim dhe renditje; një pamje e filtruar mund të ndahet si link",
+      },
+      {
+        en: "Product pages with a photo gallery and availability: in stock, pre-order, out of stock",
+        de: "Produktseiten mit Bildergalerie und Verfügbarkeit: an Lager, vorbestellbar, ausverkauft",
+        sq: "Faqe produkti me galeri fotosh dhe disponueshmëri: në stok, porosi paraprake, e shitur",
+      },
+      {
+        en: "Order on WhatsApp with product, price and link already in the message",
+        de: "Bestellung per WhatsApp, Produkt, Preis und Link stehen schon in der Nachricht",
+        sq: "Porosi në WhatsApp me produktin, çmimin dhe linkun tashmë në mesazh",
+      },
+      {
+        en: "Offers with a countdown to the end of the offer",
+        de: "Angebote mit Countdown bis zum Ende der Aktion",
+        sq: "Oferta me numërim mbrapsht deri në fund të ofertës",
+      },
+      {
+        en: "Interactive 3D hero, with a light static version for older phones and data-saver mode",
+        de: "Interaktiver 3D-Einstieg, mit einer leichten statischen Version für ältere Handys und den Datensparmodus",
+        sq: "Hyrje interaktive 3D, me një version të lehtë statik për telefona më të vjetër dhe për kursimin e të dhënave",
+      },
+      {
+        en: "Quick-action bar on phones: call or write on WhatsApp",
+        de: "Schnellleiste auf dem Handy: anrufen oder per WhatsApp schreiben",
+        sq: "Shirit veprimesh të shpejta në telefon: telefononi ose shkruani në WhatsApp",
+      },
+    ],
+    technologies: ["React", "Vite", "Three.js (React Three Fiber)", "Framer Motion", "Lenis"],
+    liveUrl: null,
+    mockup: {
+      theme: "shop",
+      domain: "volthalde.ch",
+      brand: "Volthalde",
+      nav: [
+        { en: "Shop", de: "Shop", sq: "Dyqani" },
+        { en: "Offers", de: "Angebote", sq: "Ofertat" },
+        { en: "Service", de: "Service", sq: "Servisi" },
+        { en: "Contact", de: "Kontakt", sq: "Kontakti" },
+      ],
+      cta: { en: "Order on WhatsApp", de: "Per WhatsApp bestellen", sq: "Porosit në WhatsApp" },
+      kicker: { en: "E-bikes · E-scooters · Accessories", de: "E-Bikes · E-Scooter · Zubehör", sq: "Biçikleta · Trotineta · Aksesorë" },
+      heading: { en: "Ride electric. Order in one message.", de: "Elektrisch unterwegs. Bestellt mit einer Nachricht.", sq: "Lëvizni me energji elektrike. Porositni me një mesazh." },
+      text: {
+        en: "Browse the catalogue, check what is in stock and send your order on WhatsApp.",
+        de: "Katalog durchsuchen, Verfügbarkeit prüfen und per WhatsApp bestellen.",
+        sq: "Shfletoni katalogun, shihni çfarë ka në stok dhe dërgoni porosinë në WhatsApp.",
+      },
+      primary: { en: "Browse the shop", de: "Zum Shop", sq: "Shfletoni dyqanin" },
+      secondary: { en: "Offers", de: "Angebote", sq: "Ofertat" },
+      widget: {
+        title: { en: "City e-bike C2", de: "City-E-Bike C2", sq: "Biçikleta elektrike C2" },
+        rows: [
+          { label: { en: "Price", de: "Preis", sq: "Çmimi" }, value: { en: "CHF 1,290", de: "CHF 1290", sq: "1290 CHF" } },
+          { label: { en: "Availability", de: "Verfügbarkeit", sq: "Disponueshmëria" }, value: { en: "In stock", de: "An Lager", sq: "Në stok" } },
+          { label: { en: "Range", de: "Reichweite", sq: "Autonomia" }, value: { en: "up to 60 km", de: "bis 60 km", sq: "deri në 60 km" } },
+        ],
+        button: { en: "Order on WhatsApp", de: "Per WhatsApp bestellen", sq: "Porosit në WhatsApp" },
+      },
+      cards: [
+        { en: "E-bikes", de: "E-Bikes", sq: "Biçikleta elektrike" },
+        { en: "E-scooters", de: "E-Scooter", sq: "Trotineta elektrike" },
+        { en: "Accessories", de: "Zubehör", sq: "Aksesorë" },
+      ],
+      mobileBar: { en: "Order on WhatsApp", de: "Per WhatsApp bestellen", sq: "Porosit në WhatsApp" },
     },
   },
 ];
