@@ -47,9 +47,9 @@ Placeholders in the site are marked `[TODO: …]` and listed here. Mark an item 
   - Flussberg Haustechnik (plumbing & heating), `flussberg-haustechnik.ch`
   - Garage Talgrund (car garage), `garage-talgrund.ch`
   Rejected names: "Linthmatt" (too close to an existing dental practice), "Kalkbach" (close to a place name). The `.ch` domains appear only inside the drawn mockups; they are not links.
-- [ ] HR app: the repository github.com/glaukrraci-creator/hr-app returns "not found" to us (private, or a different name). Please make it public, or send the deployed URL and 2–3 screenshots. Until then it is not shown.
+- [ ] HR app: github.com/glaukrraci-creator/hr-app returns 404 without login (checked twice on 2026-12-24); the account shows only 3 public repos (blackout-heist, Fillimi_JavaII, Ushtrime_ProgramimiWWW). Please make it public, or send the deployed URL and 2–3 screenshots. Until then it is not shown.
 - [x] Online shop prototype (from SmartElectronicsWebsite.zip, 2026-12-24): shown ONLY as the concept "Volthalde" (fictional Swiss e-bike and e-scooter shop, name web-checked, no matches) with a drawn mock-up. Nothing of the business it was made for appears on the site (no name, logo, photos, products, contacts); a test checks every language for it.
-- [ ] Volthalde: confirm the fictional name, and that "a working online shop we built as an example" is how you want to describe it.
+- [x] Volthalde: fictional name approved (2026-12-24). Description "a working online shop we built as an example" not yet confirmed.
 - [ ] "Praxis Muster" (a fictional Swiss placeholder business) is used inside the story's illustrated website. Is that acceptable, or do you prefer another fictional name?
 
 ## Placeholders live on the site after Phase 2
